@@ -1,0 +1,9 @@
+data/
+*.gz
+*.tar
+*.partial
+*.db
+*.sqlite*
+.DS_Store
+__pycache__/
+.venv/
