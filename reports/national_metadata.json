@@ -1,0 +1,40 @@
+{
+  "status": "ready",
+  "sample": false,
+  "limit": null,
+  "stats": {
+    "rows_read": 248722570,
+    "complete_rows": 237872292,
+    "incomplete_rows": 10850278,
+    "out_of_scope": 0,
+    "species": 1037,
+    "hotspots": 144715,
+    "unique_complete_checklists": 10407182,
+    "unique_detections": 183996881,
+    "date_conflict_groups": 486
+  },
+  "engine": "external hash partition + per-partition sort/dedup + SQLite aggregates",
+  "source": "us_birds_2023_2025.tsv.gz",
+  "source_bytes": 9271129175,
+  "source_mtime_ns": 1796638303144601287,
+  "gzip_verified": true,
+  "scope_columns_present": [],
+  "scope": "US public hotspots, 2023–2025, approved species records; reduced upstream-filtered TSV",
+  "date_conflict_policy": "Earliest observed date per hotspot/shared group; all detections in that group use this canonical month.",
+  "denominator": "Unique complete shared-checklist groups represented in the filtered source; excludes empty and filtered-out checklists.",
+  "native_elapsed_seconds": 381,
+  "elapsed_seconds": 536,
+  "validation": {
+    "sightings_exceed_effort": 0,
+    "missing_effort": 0,
+    "effort_month_sum": 0,
+    "sighting_month_sum": 0,
+    "sqlite_quick_check": "ok"
+  },
+  "table_rows": {
+    "birds": 1037,
+    "hotspots": 144715,
+    "effort": 1143451,
+    "sightings": 41020172
+  }
+}

@@ -1,0 +1,260 @@
+{
+  "Bald Eagle": {
+    "filters": {
+      "state": "MI",
+      "month": 5
+    },
+    "results": [
+      {
+        "locality_id": "L612903",
+        "name": "Erie Marsh Preserve/Gun Club (no access Sep 1-Jan 1)",
+        "state": "US-MI",
+        "latitude": 41.7642459,
+        "longitude": -83.4719821,
+        "seen": 231,
+        "checklists": 264,
+        "frequency": 0.875,
+        "score": 0.8296505436697721,
+        "ebird_url": "https://ebird.org/hotspot/L612903"
+      },
+      {
+        "locality_id": "L248057",
+        "name": "Pte. Mouillee SGA (permit required Sep 1-Dec 31)",
+        "state": "US-MI",
+        "latitude": 42.0364452,
+        "longitude": -83.2114657,
+        "seen": 432,
+        "checklists": 568,
+        "frequency": 0.7605633802816901,
+        "score": 0.7237922660442735,
+        "ebird_url": "https://ebird.org/hotspot/L248057"
+      },
+      {
+        "locality_id": "L3648321",
+        "name": "Mackinaw Straits Hawk Watch site",
+        "state": "US-MI",
+        "latitude": 45.7792961,
+        "longitude": -84.7416955,
+        "seen": 60,
+        "checklists": 73,
+        "frequency": 0.821917808219178,
+        "score": 0.7187805780985462,
+        "ebird_url": "https://ebird.org/hotspot/L3648321"
+      },
+      {
+        "locality_id": "L391390",
+        "name": "Sterling SP",
+        "state": "US-MI",
+        "latitude": 41.9184523,
+        "longitude": -83.3351512,
+        "seen": 75,
+        "checklists": 107,
+        "frequency": 0.7009345794392523,
+        "score": 0.608449795832147,
+        "ebird_url": "https://ebird.org/hotspot/L391390"
+      },
+      {
+        "locality_id": "L271298",
+        "name": "Shiawassee NWR--Ferguson Bayou Trail",
+        "state": "US-MI",
+        "latitude": 43.3391937,
+        "longitude": -84.0257978,
+        "seen": 136,
+        "checklists": 217,
+        "frequency": 0.6267281105990783,
+        "score": 0.5606933209284622,
+        "ebird_url": "https://ebird.org/hotspot/L271298"
+      },
+      {
+        "locality_id": "L1660920",
+        "name": "Joseph M. Soehnel Nature Trail/Hampton Twp. Nature Trail",
+        "state": "US-MI",
+        "latitude": 43.6320048,
+        "longitude": -83.7997482,
+        "seen": 57,
+        "checklists": 86,
+        "frequency": 0.6627906976744186,
+        "score": 0.5578236301352327,
+        "ebird_url": "https://ebird.org/hotspot/L1660920"
+      },
+      {
+        "locality_id": "L2909014",
+        "name": "Grand Ravines North County Park",
+        "state": "US-MI",
+        "latitude": 42.9529832,
+        "longitude": -85.8760071,
+        "seen": 36,
+        "checklists": 54,
+        "frequency": 0.6666666666666666,
+        "score": 0.5336071462745029,
+        "ebird_url": "https://ebird.org/hotspot/L2909014"
+      },
+      {
+        "locality_id": "L387959",
+        "name": "Maple River SGA (Gratiot Co.)",
+        "state": "US-MI",
+        "latitude": 43.1408276,
+        "longitude": -84.5631409,
+        "seen": 65,
+        "checklists": 107,
+        "frequency": 0.6074766355140186,
+        "score": 0.512767350915825,
+        "ebird_url": "https://ebird.org/hotspot/L387959"
+      },
+      {
+        "locality_id": "L322643",
+        "name": "Lake Dubonnet",
+        "state": "US-MI",
+        "latitude": 44.6897248,
+        "longitude": -85.7962441,
+        "seen": 30,
+        "checklists": 47,
+        "frequency": 0.6382978723404256,
+        "score": 0.4953563457177045,
+        "ebird_url": "https://ebird.org/hotspot/L322643"
+      },
+      {
+        "locality_id": "L888830",
+        "name": "Brockway Mountain",
+        "state": "US-MI",
+        "latitude": 47.4639742,
+        "longitude": -87.9696482,
+        "seen": 14,
+        "checklists": 20,
+        "frequency": 0.7,
+        "score": 0.4810232237710205,
+        "ebird_url": "https://ebird.org/hotspot/L888830"
+      }
+    ],
+    "algorithms_identical": true
+  },
+  "American Robin": {
+    "filters": {
+      "state": "MI",
+      "month": 5
+    },
+    "results": [
+      {
+        "locality_id": "L612840",
+        "name": "County Farm Park",
+        "state": "US-MI",
+        "latitude": 42.2552048,
+        "longitude": -83.7072372,
+        "seen": 73,
+        "checklists": 73,
+        "frequency": 1.0,
+        "score": 0.950006246616416,
+        "ebird_url": "https://ebird.org/hotspot/L612840"
+      },
+      {
+        "locality_id": "L4689078",
+        "name": "Oakview Cemetery",
+        "state": "US-MI",
+        "latitude": 42.5004581,
+        "longitude": -83.14134,
+        "seen": 63,
+        "checklists": 63,
+        "frequency": 1.0,
+        "score": 0.9425268096514744,
+        "ebird_url": "https://ebird.org/hotspot/L4689078"
+      },
+      {
+        "locality_id": "L1876349",
+        "name": "Mill Pond Park",
+        "state": "US-MI",
+        "latitude": 43.5992274,
+        "longitude": -84.7875452,
+        "seen": 240,
+        "checklists": 248,
+        "frequency": 0.967741935483871,
+        "score": 0.9376483259837695,
+        "ebird_url": "https://ebird.org/hotspot/L1876349"
+      },
+      {
+        "locality_id": "L2347805",
+        "name": "Azaadiikaa Park (Abbot Rd. Park)",
+        "state": "US-MI",
+        "latitude": 42.7667061,
+        "longitude": -84.4863117,
+        "seen": 57,
+        "checklists": 57,
+        "frequency": 1.0,
+        "score": 0.936858991216536,
+        "ebird_url": "https://ebird.org/hotspot/L2347805"
+      },
+      {
+        "locality_id": "L961963",
+        "name": "Eberwhite Woods",
+        "state": "US-MI",
+        "latitude": 42.2736253,
+        "longitude": -83.768574,
+        "seen": 83,
+        "checklists": 84,
+        "frequency": 0.9880952380952381,
+        "score": 0.9356030079821146,
+        "ebird_url": "https://ebird.org/hotspot/L961963"
+      },
+      {
+        "locality_id": "L886087",
+        "name": "Kleinstuck Preserve",
+        "state": "US-MI",
+        "latitude": 42.2681633,
+        "longitude": -85.6025076,
+        "seen": 373,
+        "checklists": 390,
+        "frequency": 0.9564102564102565,
+        "score": 0.9313072517902473,
+        "ebird_url": "https://ebird.org/hotspot/L886087"
+      },
+      {
+        "locality_id": "L491455",
+        "name": "Independence Oaks County Park",
+        "state": "US-MI",
+        "latitude": 42.7735738,
+        "longitude": -83.3918953,
+        "seen": 77,
+        "checklists": 78,
+        "frequency": 0.9871794871794872,
+        "score": 0.9308897697115065,
+        "ebird_url": "https://ebird.org/hotspot/L491455"
+      },
+      {
+        "locality_id": "L12903966",
+        "name": "Plaster Creek Trail--28th St. to Division Ave.",
+        "state": "US-MI",
+        "latitude": 42.916664,
+        "longitude": -85.654251,
+        "seen": 120,
+        "checklists": 123,
+        "frequency": 0.975609756097561,
+        "score": 0.9307392268204814,
+        "ebird_url": "https://ebird.org/hotspot/L12903966"
+      },
+      {
+        "locality_id": "L5752046",
+        "name": "Farmstead Park",
+        "state": "US-MI",
+        "latitude": 42.5989817,
+        "longitude": -83.0109487,
+        "seen": 73,
+        "checklists": 74,
+        "frequency": 0.9864864864864865,
+        "score": 0.9273446957024044,
+        "ebird_url": "https://ebird.org/hotspot/L5752046"
+      },
+      {
+        "locality_id": "L1156391",
+        "name": "Cannon Twp. Trail (north section)",
+        "state": "US-MI",
+        "latitude": 43.0788685,
+        "longitude": -85.4876634,
+        "seen": 49,
+        "checklists": 49,
+        "frequency": 1.0,
+        "score": 0.9272997032640948,
+        "ebird_url": "https://ebird.org/hotspot/L1156391"
+      }
+    ],
+    "algorithms_identical": true
+  }
+}

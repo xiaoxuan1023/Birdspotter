@@ -1,0 +1,79 @@
+case,source,phase,candidates,k,algorithm,identical,median_ms,min_ms,max_ms,python_peak_bytes
+"real_1:{""bird"": ""American Robin"", ""minimum"": 1}",real_national,top_k_only,114547,1,sort,True,123.043333,121.684,126.228875,15793304
+"real_1:{""bird"": ""American Robin"", ""minimum"": 1}",real_national,top_k_only,114547,1,heap,True,32.507708,31.155458,33.065041,1152
+"real_1:{""bird"": ""American Robin"", ""minimum"": 1}",real_national,query_score_top_k,114547,1,sort,True,826.639,809.795542,1187.996667,85697638
+"real_1:{""bird"": ""American Robin"", ""minimum"": 1}",real_national,query_score_top_k,114547,1,heap,True,638.60375,624.056916,640.887417,13087
+"real_1:{""bird"": ""American Robin"", ""minimum"": 1}",real_national,top_k_only,114547,10,sort,True,121.70225,118.942792,125.452208,15793304
+"real_1:{""bird"": ""American Robin"", ""minimum"": 1}",real_national,top_k_only,114547,10,heap,True,32.738708,32.246416,33.354667,3920
+"real_1:{""bird"": ""American Robin"", ""minimum"": 1}",real_national,query_score_top_k,114547,10,sort,True,846.137084,801.167791,912.692042,85697638
+"real_1:{""bird"": ""American Robin"", ""minimum"": 1}",real_national,query_score_top_k,114547,10,heap,True,639.522291,634.839459,645.101667,20553
+"real_1:{""bird"": ""American Robin"", ""minimum"": 1}",real_national,top_k_only,114547,50,sort,True,125.711875,120.381541,144.890083,15793304
+"real_1:{""bird"": ""American Robin"", ""minimum"": 1}",real_national,top_k_only,114547,50,heap,True,31.572834,31.384333,31.946375,16656
+"real_1:{""bird"": ""American Robin"", ""minimum"": 1}",real_national,query_score_top_k,114547,50,sort,True,809.8555,796.32375,866.818666,85697638
+"real_1:{""bird"": ""American Robin"", ""minimum"": 1}",real_national,query_score_top_k,114547,50,heap,True,636.067041,620.287208,643.535959,57098
+"real_2:{""bird"": ""Mourning Dove"", ""minimum"": 1}",real_national,top_k_only,109340,1,sort,True,120.910375,119.736708,133.436583,14927408
+"real_2:{""bird"": ""Mourning Dove"", ""minimum"": 1}",real_national,top_k_only,109340,1,heap,True,30.440666,30.198917,31.608375,1152
+"real_2:{""bird"": ""Mourning Dove"", ""minimum"": 1}",real_national,query_score_top_k,109340,1,sort,True,773.584166,762.454084,778.736,81618306
+"real_2:{""bird"": ""Mourning Dove"", ""minimum"": 1}",real_national,query_score_top_k,109340,1,heap,True,605.056958,601.63625,615.147875,13040
+"real_2:{""bird"": ""Mourning Dove"", ""minimum"": 1}",real_national,top_k_only,109340,10,sort,True,120.994625,115.618667,140.483583,14927408
+"real_2:{""bird"": ""Mourning Dove"", ""minimum"": 1}",real_national,top_k_only,109340,10,heap,True,31.498958,31.054584,33.096625,3920
+"real_2:{""bird"": ""Mourning Dove"", ""minimum"": 1}",real_national,query_score_top_k,109340,10,sort,True,787.18475,771.702125,876.305041,81618306
+"real_2:{""bird"": ""Mourning Dove"", ""minimum"": 1}",real_national,query_score_top_k,109340,10,heap,True,607.19375,600.553167,618.526792,20767
+"real_2:{""bird"": ""Mourning Dove"", ""minimum"": 1}",real_national,top_k_only,109340,50,sort,True,119.710833,117.3045,140.6315,14927408
+"real_2:{""bird"": ""Mourning Dove"", ""minimum"": 1}",real_national,top_k_only,109340,50,heap,True,31.331916,31.098375,31.528416,16656
+"real_2:{""bird"": ""Mourning Dove"", ""minimum"": 1}",real_national,query_score_top_k,109340,50,sort,True,775.72425,768.123833,783.683625,81618306
+"real_2:{""bird"": ""Mourning Dove"", ""minimum"": 1}",real_national,query_score_top_k,109340,50,heap,True,594.857,579.163292,733.467042,57318
+"real_3:{""bird"": ""American Crow"", ""minimum"": 1}",real_national,top_k_only,106885,1,sort,True,112.441834,110.937083,118.008958,14734696
+"real_3:{""bird"": ""American Crow"", ""minimum"": 1}",real_national,top_k_only,106885,1,heap,True,30.163459,29.950458,30.209417,1152
+"real_3:{""bird"": ""American Crow"", ""minimum"": 1}",real_national,query_score_top_k,106885,1,sort,True,730.148459,724.083292,736.181708,79939843
+"real_3:{""bird"": ""American Crow"", ""minimum"": 1}",real_national,query_score_top_k,106885,1,heap,True,581.250167,568.95525,649.660375,13024
+"real_3:{""bird"": ""American Crow"", ""minimum"": 1}",real_national,top_k_only,106885,10,sort,True,112.399042,111.698917,114.602541,14734696
+"real_3:{""bird"": ""American Crow"", ""minimum"": 1}",real_national,top_k_only,106885,10,heap,True,29.792583,29.730292,29.956916,3920
+"real_3:{""bird"": ""American Crow"", ""minimum"": 1}",real_national,query_score_top_k,106885,10,sort,True,733.588083,721.07325,778.972042,79939843
+"real_3:{""bird"": ""American Crow"", ""minimum"": 1}",real_national,query_score_top_k,106885,10,heap,True,569.40825,566.506792,594.851666,20560
+"real_3:{""bird"": ""American Crow"", ""minimum"": 1}",real_national,top_k_only,106885,50,sort,True,112.441458,111.186792,114.673959,14734696
+"real_3:{""bird"": ""American Crow"", ""minimum"": 1}",real_national,top_k_only,106885,50,heap,True,30.230667,29.98675,30.380333,16656
+"real_3:{""bird"": ""American Crow"", ""minimum"": 1}",real_national,query_score_top_k,106885,50,sort,True,724.812541,716.573542,962.379334,79939843
+"real_3:{""bird"": ""American Crow"", ""minimum"": 1}",real_national,query_score_top_k,106885,50,heap,True,583.604667,563.235083,684.335125,57002
+"real_4:{""bird"": ""Bald Eagle"", ""state"": ""MI"", ""minimum"": 1}",real_national,top_k_only,2790,1,sort,True,1.85675,1.701458,2.059875,367536
+"real_4:{""bird"": ""Bald Eagle"", ""state"": ""MI"", ""minimum"": 1}",real_national,top_k_only,2790,1,heap,True,1.043458,0.876542,1.188541,1152
+"real_4:{""bird"": ""Bald Eagle"", ""state"": ""MI"", ""minimum"": 1}",real_national,query_score_top_k,2790,1,sort,True,171.021292,157.799333,184.095083,2065234
+"real_4:{""bird"": ""Bald Eagle"", ""state"": ""MI"", ""minimum"": 1}",real_national,query_score_top_k,2790,1,heap,True,168.408209,163.064458,181.366916,12847
+"real_4:{""bird"": ""Bald Eagle"", ""state"": ""MI"", ""minimum"": 1}",real_national,top_k_only,2790,10,sort,True,1.741458,1.479834,1.801458,367536
+"real_4:{""bird"": ""Bald Eagle"", ""state"": ""MI"", ""minimum"": 1}",real_national,top_k_only,2790,10,heap,True,0.929542,0.922917,1.165375,3920
+"real_4:{""bird"": ""Bald Eagle"", ""state"": ""MI"", ""minimum"": 1}",real_national,query_score_top_k,2790,10,sort,True,172.78725,152.517292,186.603166,2065234
+"real_4:{""bird"": ""Bald Eagle"", ""state"": ""MI"", ""minimum"": 1}",real_national,query_score_top_k,2790,10,heap,True,167.693209,150.31025,178.555459,20302
+"real_4:{""bird"": ""Bald Eagle"", ""state"": ""MI"", ""minimum"": 1}",real_national,top_k_only,2790,50,sort,True,1.486834,1.450458,1.649708,367536
+"real_4:{""bird"": ""Bald Eagle"", ""state"": ""MI"", ""minimum"": 1}",real_national,top_k_only,2790,50,heap,True,1.024166,1.018916,1.062375,16464
+"real_4:{""bird"": ""Bald Eagle"", ""state"": ""MI"", ""minimum"": 1}",real_national,query_score_top_k,2790,50,sort,True,171.103417,153.73175,188.172125,2065234
+"real_4:{""bird"": ""Bald Eagle"", ""state"": ""MI"", ""minimum"": 1}",real_national,query_score_top_k,2790,50,heap,True,167.274041,151.435792,214.764083,56752
+"real_5:{""bird"": ""Bald Eagle"", ""month"": 5, ""minimum"": 1}",real_national,top_k_only,25338,1,sort,True,23.731541,20.567,24.865292,3189936
+"real_5:{""bird"": ""Bald Eagle"", ""month"": 5, ""minimum"": 1}",real_national,top_k_only,25338,1,heap,True,8.405708,7.59425,9.664084,1152
+"real_5:{""bird"": ""Bald Eagle"", ""month"": 5, ""minimum"": 1}",real_national,query_score_top_k,25338,1,sort,True,207.344916,190.293,288.549125,18583049
+"real_5:{""bird"": ""Bald Eagle"", ""month"": 5, ""minimum"": 1}",real_national,query_score_top_k,25338,1,heap,True,162.108125,157.458208,169.307041,12972
+"real_5:{""bird"": ""Bald Eagle"", ""month"": 5, ""minimum"": 1}",real_national,top_k_only,25338,10,sort,True,24.487125,21.930375,24.978667,3189936
+"real_5:{""bird"": ""Bald Eagle"", ""month"": 5, ""minimum"": 1}",real_national,top_k_only,25338,10,heap,True,9.005458,7.951792,9.704916,3920
+"real_5:{""bird"": ""Bald Eagle"", ""month"": 5, ""minimum"": 1}",real_national,query_score_top_k,25338,10,sort,True,180.65675,177.607625,184.117458,18583049
+"real_5:{""bird"": ""Bald Eagle"", ""month"": 5, ""minimum"": 1}",real_national,query_score_top_k,25338,10,heap,True,146.817042,145.782083,147.953125,20286
+"real_5:{""bird"": ""Bald Eagle"", ""month"": 5, ""minimum"": 1}",real_national,top_k_only,25338,50,sort,True,17.063209,16.688542,17.375833,3189936
+"real_5:{""bird"": ""Bald Eagle"", ""month"": 5, ""minimum"": 1}",real_national,top_k_only,25338,50,heap,True,7.104375,7.057167,7.148792,16656
+"real_5:{""bird"": ""Bald Eagle"", ""month"": 5, ""minimum"": 1}",real_national,query_score_top_k,25338,50,sort,True,172.911083,164.807083,183.651,18583049
+"real_5:{""bird"": ""Bald Eagle"", ""month"": 5, ""minimum"": 1}",real_national,query_score_top_k,25338,50,heap,True,147.719417,144.88875,148.082708,56544
+synthetic_1000,synthetic,top_k_only,1000,1,sort,True,0.376667,0.365042,0.410708,151920
+synthetic_1000,synthetic,top_k_only,1000,1,heap,True,0.29,0.284916,0.298834,1152
+synthetic_1000,synthetic,top_k_only,1000,10,sort,True,0.384334,0.370625,0.397958,151920
+synthetic_1000,synthetic,top_k_only,1000,10,heap,True,0.300292,0.297709,0.325292,3952
+synthetic_1000,synthetic,top_k_only,1000,50,sort,True,0.376458,0.374375,0.390875,151920
+synthetic_1000,synthetic,top_k_only,1000,50,heap,True,0.424333,0.423167,0.43225,16688
+synthetic_10000,synthetic,top_k_only,10000,1,sort,True,5.4175,5.395708,5.579625,1518368
+synthetic_10000,synthetic,top_k_only,10000,1,heap,True,2.909083,2.878875,3.052958,1152
+synthetic_10000,synthetic,top_k_only,10000,10,sort,True,5.550542,5.358416,5.624167,1518368
+synthetic_10000,synthetic,top_k_only,10000,10,heap,True,2.858583,2.848667,2.956125,3952
+synthetic_10000,synthetic,top_k_only,10000,50,sort,True,5.599208,5.352666,7.531625,1518368
+synthetic_10000,synthetic,top_k_only,10000,50,heap,True,3.114791,3.062541,3.211125,16688
+synthetic_100000,synthetic,top_k_only,100000,1,sort,True,132.9915,130.468916,135.90125,15184080
+synthetic_100000,synthetic,top_k_only,100000,1,heap,True,103.110042,102.233125,104.985291,1152
+synthetic_100000,synthetic,top_k_only,100000,10,sort,True,132.176667,130.722875,134.200083,15184080
+synthetic_100000,synthetic,top_k_only,100000,10,heap,True,101.851583,72.238958,106.314125,3952
+synthetic_100000,synthetic,top_k_only,100000,50,sort,True,132.734291,128.885,137.255291,15184080
+synthetic_100000,synthetic,top_k_only,100000,50,heap,True,103.786541,102.926667,104.63775,16688

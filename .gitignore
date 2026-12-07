@@ -1,9 +1,13 @@
 data/
 *.gz
 *.tar
+*.xz
+*.zip
 *.partial
+*.building*
 *.db
 *.sqlite*
 .DS_Store
 __pycache__/
 .venv/
+birdspotter-native

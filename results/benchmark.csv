@@ -1,0 +1,79 @@
+case,source,phase,candidates,k,algorithm,identical,median_ms,min_ms,max_ms,python_peak_bytes
+"real_1:{""bird"": ""American Robin"", ""minimum"": 1}",real_sample,top_k_only,1548,1,sort,True,0.670667,0.650625,0.733834,186160
+"real_1:{""bird"": ""American Robin"", ""minimum"": 1}",real_sample,top_k_only,1548,1,heap,True,0.389292,0.377334,0.403625,1120
+"real_1:{""bird"": ""American Robin"", ""minimum"": 1}",real_sample,query_score_top_k,1548,1,sort,True,7.696958,7.525458,8.030541,1128523
+"real_1:{""bird"": ""American Robin"", ""minimum"": 1}",real_sample,query_score_top_k,1548,1,heap,True,7.3665,7.271083,7.612125,12820
+"real_1:{""bird"": ""American Robin"", ""minimum"": 1}",real_sample,top_k_only,1548,10,sort,True,0.6535,0.651417,0.685417,186160
+"real_1:{""bird"": ""American Robin"", ""minimum"": 1}",real_sample,top_k_only,1548,10,heap,True,0.425625,0.416667,0.451708,3344
+"real_1:{""bird"": ""American Robin"", ""minimum"": 1}",real_sample,query_score_top_k,1548,10,sort,True,7.839667,7.636542,8.166833,1128523
+"real_1:{""bird"": ""American Robin"", ""minimum"": 1}",real_sample,query_score_top_k,1548,10,heap,True,7.569708,7.409291,7.773875,19583
+"real_1:{""bird"": ""American Robin"", ""minimum"": 1}",real_sample,top_k_only,1548,50,sort,True,0.646791,0.635625,0.699375,186160
+"real_1:{""bird"": ""American Robin"", ""minimum"": 1}",real_sample,top_k_only,1548,50,heap,True,0.541541,0.532292,0.560916,13552
+"real_1:{""bird"": ""American Robin"", ""minimum"": 1}",real_sample,query_score_top_k,1548,50,sort,True,7.80075,7.607,8.086,1128523
+"real_1:{""bird"": ""American Robin"", ""minimum"": 1}",real_sample,query_score_top_k,1548,50,heap,True,7.69025,7.257958,8.2045,52871
+"real_2:{""bird"": ""American Crow"", ""minimum"": 1}",real_sample,top_k_only,1425,1,sort,True,0.605584,0.596041,0.62175,171480
+"real_2:{""bird"": ""American Crow"", ""minimum"": 1}",real_sample,top_k_only,1425,1,heap,True,0.365709,0.357125,0.421792,1120
+"real_2:{""bird"": ""American Crow"", ""minimum"": 1}",real_sample,query_score_top_k,1425,1,sort,True,7.237791,6.953625,7.988792,1041722
+"real_2:{""bird"": ""American Crow"", ""minimum"": 1}",real_sample,query_score_top_k,1425,1,heap,True,6.9585,6.876208,7.383083,12748
+"real_2:{""bird"": ""American Crow"", ""minimum"": 1}",real_sample,top_k_only,1425,10,sort,True,0.606042,0.594875,0.644375,171480
+"real_2:{""bird"": ""American Crow"", ""minimum"": 1}",real_sample,top_k_only,1425,10,heap,True,0.403334,0.394708,0.426,3344
+"real_2:{""bird"": ""American Crow"", ""minimum"": 1}",real_sample,query_score_top_k,1425,10,sort,True,7.283084,7.211708,7.672458,1041722
+"real_2:{""bird"": ""American Crow"", ""minimum"": 1}",real_sample,query_score_top_k,1425,10,heap,True,6.86475,6.702458,7.108,19594
+"real_2:{""bird"": ""American Crow"", ""minimum"": 1}",real_sample,top_k_only,1425,50,sort,True,0.598458,0.591,0.645541,171480
+"real_2:{""bird"": ""American Crow"", ""minimum"": 1}",real_sample,top_k_only,1425,50,heap,True,0.5145,0.509917,0.555334,13520
+"real_2:{""bird"": ""American Crow"", ""minimum"": 1}",real_sample,query_score_top_k,1425,50,sort,True,7.366875,7.172042,7.812042,1041722
+"real_2:{""bird"": ""American Crow"", ""minimum"": 1}",real_sample,query_score_top_k,1425,50,heap,True,7.053625,6.830792,7.144541,52835
+"real_3:{""bird"": ""Northern Cardinal"", ""minimum"": 1}",real_sample,top_k_only,1329,1,sort,True,0.555375,0.54575,0.563125,160360
+"real_3:{""bird"": ""Northern Cardinal"", ""minimum"": 1}",real_sample,top_k_only,1329,1,heap,True,0.34225,0.337584,0.35525,1120
+"real_3:{""bird"": ""Northern Cardinal"", ""minimum"": 1}",real_sample,query_score_top_k,1329,1,sort,True,6.906416,6.641292,7.240708,972333
+"real_3:{""bird"": ""Northern Cardinal"", ""minimum"": 1}",real_sample,query_score_top_k,1329,1,heap,True,6.512833,6.360334,6.853084,12783
+"real_3:{""bird"": ""Northern Cardinal"", ""minimum"": 1}",real_sample,top_k_only,1329,10,sort,True,0.564416,0.546292,0.584125,160360
+"real_3:{""bird"": ""Northern Cardinal"", ""minimum"": 1}",real_sample,top_k_only,1329,10,heap,True,0.369959,0.365292,0.383834,3344
+"real_3:{""bird"": ""Northern Cardinal"", ""minimum"": 1}",real_sample,query_score_top_k,1329,10,sort,True,7.006667,6.712125,7.18225,972333
+"real_3:{""bird"": ""Northern Cardinal"", ""minimum"": 1}",real_sample,query_score_top_k,1329,10,heap,True,6.575417,6.36425,6.860416,19629
+"real_3:{""bird"": ""Northern Cardinal"", ""minimum"": 1}",real_sample,top_k_only,1329,50,sort,True,0.557583,0.543542,0.606459,160360
+"real_3:{""bird"": ""Northern Cardinal"", ""minimum"": 1}",real_sample,top_k_only,1329,50,heap,True,0.477584,0.47175,0.521292,13520
+"real_3:{""bird"": ""Northern Cardinal"", ""minimum"": 1}",real_sample,query_score_top_k,1329,50,sort,True,6.970959,6.504167,7.501125,972333
+"real_3:{""bird"": ""Northern Cardinal"", ""minimum"": 1}",real_sample,query_score_top_k,1329,50,heap,True,6.929459,6.613834,7.038166,52960
+"real_4:{""bird"": ""Bald Eagle"", ""state"": ""MI"", ""minimum"": 1}",real_sample,top_k_only,26,1,sort,True,0.007292,0.007166,0.020542,3000
+"real_4:{""bird"": ""Bald Eagle"", ""state"": ""MI"", ""minimum"": 1}",real_sample,top_k_only,26,1,heap,True,0.010791,0.0105,0.01875,1056
+"real_4:{""bird"": ""Bald Eagle"", ""state"": ""MI"", ""minimum"": 1}",real_sample,query_score_top_k,26,1,sort,True,1.707625,1.591167,2.30575,22308
+"real_4:{""bird"": ""Bald Eagle"", ""state"": ""MI"", ""minimum"": 1}",real_sample,query_score_top_k,26,1,heap,True,1.577916,1.447583,2.127625,9185
+"real_4:{""bird"": ""Bald Eagle"", ""state"": ""MI"", ""minimum"": 1}",real_sample,top_k_only,26,10,sort,True,0.007083,0.006791,0.029542,3072
+"real_4:{""bird"": ""Bald Eagle"", ""state"": ""MI"", ""minimum"": 1}",real_sample,top_k_only,26,10,heap,True,0.019125,0.018792,0.020542,3136
+"real_4:{""bird"": ""Bald Eagle"", ""state"": ""MI"", ""minimum"": 1}",real_sample,query_score_top_k,26,10,sort,True,1.566458,1.501334,2.033083,22380
+"real_4:{""bird"": ""Bald Eagle"", ""state"": ""MI"", ""minimum"": 1}",real_sample,query_score_top_k,26,10,heap,True,1.607459,1.48625,1.837583,15429
+"real_4:{""bird"": ""Bald Eagle"", ""state"": ""MI"", ""minimum"": 1}",real_sample,top_k_only,26,50,sort,True,0.007667,0.006917,0.011959,3200
+"real_4:{""bird"": ""Bald Eagle"", ""state"": ""MI"", ""minimum"": 1}",real_sample,top_k_only,26,50,heap,True,0.020875,0.020333,0.021917,7232
+"real_4:{""bird"": ""Bald Eagle"", ""state"": ""MI"", ""minimum"": 1}",real_sample,query_score_top_k,26,50,sort,True,1.499875,1.43275,2.234458,22508
+"real_4:{""bird"": ""Bald Eagle"", ""state"": ""MI"", ""minimum"": 1}",real_sample,query_score_top_k,26,50,heap,True,1.585792,1.476125,1.948709,26500
+"real_5:{""bird"": ""Bald Eagle"", ""month"": 5, ""minimum"": 1}",real_sample,top_k_only,55,1,sort,True,0.0165,0.016209,0.018875,6024
+"real_5:{""bird"": ""Bald Eagle"", ""month"": 5, ""minimum"": 1}",real_sample,top_k_only,55,1,heap,True,0.019333,0.018625,0.031084,1056
+"real_5:{""bird"": ""Bald Eagle"", ""month"": 5, ""minimum"": 1}",real_sample,query_score_top_k,55,1,sort,True,1.007375,0.907084,1.383875,43257
+"real_5:{""bird"": ""Bald Eagle"", ""month"": 5, ""minimum"": 1}",real_sample,query_score_top_k,55,1,heap,True,0.946208,0.892875,1.212833,11032
+"real_5:{""bird"": ""Bald Eagle"", ""month"": 5, ""minimum"": 1}",real_sample,top_k_only,55,10,sort,True,0.016625,0.016209,0.022667,6096
+"real_5:{""bird"": ""Bald Eagle"", ""month"": 5, ""minimum"": 1}",real_sample,top_k_only,55,10,heap,True,0.031042,0.030167,0.043667,3280
+"real_5:{""bird"": ""Bald Eagle"", ""month"": 5, ""minimum"": 1}",real_sample,query_score_top_k,55,10,sort,True,0.941958,0.870625,1.412917,43329
+"real_5:{""bird"": ""Bald Eagle"", ""month"": 5, ""minimum"": 1}",real_sample,query_score_top_k,55,10,heap,True,0.9125,0.891834,1.04475,17308
+"real_5:{""bird"": ""Bald Eagle"", ""month"": 5, ""minimum"": 1}",real_sample,top_k_only,55,50,sort,True,0.016125,0.015834,0.017625,6416
+"real_5:{""bird"": ""Bald Eagle"", ""month"": 5, ""minimum"": 1}",real_sample,top_k_only,55,50,heap,True,0.049833,0.046333,0.059958,13312
+"real_5:{""bird"": ""Bald Eagle"", ""month"": 5, ""minimum"": 1}",real_sample,query_score_top_k,55,50,sort,True,0.88125,0.849833,1.128375,43649
+"real_5:{""bird"": ""Bald Eagle"", ""month"": 5, ""minimum"": 1}",real_sample,query_score_top_k,55,50,heap,True,0.942334,0.914625,1.162292,47757
+synthetic_1000,synthetic,top_k_only,1000,1,sort,True,0.383666,0.380333,0.399625,151920
+synthetic_1000,synthetic,top_k_only,1000,1,heap,True,0.2775,0.273458,0.284416,1152
+synthetic_1000,synthetic,top_k_only,1000,10,sort,True,0.377833,0.368917,0.379625,151920
+synthetic_1000,synthetic,top_k_only,1000,10,heap,True,0.298,0.295792,0.301417,3952
+synthetic_1000,synthetic,top_k_only,1000,50,sort,True,0.398875,0.384791,0.483167,151920
+synthetic_1000,synthetic,top_k_only,1000,50,heap,True,0.421875,0.420167,0.44225,16688
+synthetic_10000,synthetic,top_k_only,10000,1,sort,True,5.488125,5.360209,5.886458,1518368
+synthetic_10000,synthetic,top_k_only,10000,1,heap,True,2.8865,2.812875,3.250209,1152
+synthetic_10000,synthetic,top_k_only,10000,10,sort,True,5.796041,5.354625,5.966666,1518368
+synthetic_10000,synthetic,top_k_only,10000,10,heap,True,2.940083,2.836458,3.249208,3952
+synthetic_10000,synthetic,top_k_only,10000,50,sort,True,5.473834,5.384042,5.747958,1518368
+synthetic_10000,synthetic,top_k_only,10000,50,heap,True,3.024042,3.013875,3.267916,16688
+synthetic_100000,synthetic,top_k_only,100000,1,sort,True,124.879542,120.238916,128.981208,15184080
+synthetic_100000,synthetic,top_k_only,100000,1,heap,True,88.1335,82.188584,94.618958,1152
+synthetic_100000,synthetic,top_k_only,100000,10,sort,True,125.471375,121.070208,130.09625,15184080
+synthetic_100000,synthetic,top_k_only,100000,10,heap,True,82.772792,79.551541,89.639,3952
+synthetic_100000,synthetic,top_k_only,100000,50,sort,True,122.04825,120.982875,129.97975,15184080
+synthetic_100000,synthetic,top_k_only,100000,50,heap,True,92.01925,87.239,96.374667,16688
