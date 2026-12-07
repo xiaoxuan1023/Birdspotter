@@ -1,0 +1,17 @@
+feature,case,algorithm,identical,result_count,median_ms,min_ms,max_ms,python_peak_bytes,operations,eligible,candidates_scored
+1_hotspots,American Robin / nationwide / all months,sort,True,10,557.535792,555.440708,558.973208,47799619,,,
+1_hotspots,American Robin / nationwide / all months,heap,True,10,446.31075,435.645916,459.815709,20793,,,
+1_multi_hotspots,Bald Eagle + Osprey / MI / May,sort,True,10,112.722166,112.340583,113.974583,819906,,,
+1_multi_hotspots,Bald Eagle + Osprey / MI / May,heap,True,10,112.943875,112.040375,116.011875,37602,,,
+2_new_birds,American Robin + Northern Cardinal,scan,True,10,0.897584,0.890792,0.901083,153608,1914,957,872
+2_new_birds,American Robin + Northern Cardinal,adjacency,True,10,0.78025,0.773375,0.798791,223160,1692,957,872
+2_new_birds,Bald Eagle + Osprey,scan,True,10,0.887542,0.884041,0.894625,147528,1914,957,820
+2_new_birds,Bald Eagle + Osprey,adjacency,True,10,0.768,0.749542,0.777333,218584,1657,957,820
+2_new_birds,Snowy Owl,scan,True,10,0.491542,0.488792,0.509959,63472,958,958,261
+2_new_birds,Snowy Owl,adjacency,True,10,0.288167,0.287083,0.29425,87952,374,958,261
+3_similar_birds,American Robin,scan,True,10,65.802875,65.741334,66.977125,261192,574800,958,900
+3_similar_birds,American Robin,inverted,True,10,31.03925,29.31525,31.625209,5302624,157455,958,900
+3_similar_birds,Bald Eagle,scan,True,10,66.437209,65.820208,66.75925,260144,574800,958,900
+3_similar_birds,Bald Eagle,inverted,True,10,30.968958,30.860708,31.168083,5302624,157455,958,900
+3_similar_birds,Snowy Owl,scan,True,10,13.653292,13.633959,13.824625,135536,100590,958,718
+3_similar_birds,Snowy Owl,inverted,True,10,5.737167,5.330958,6.391167,929176,22742,958,718

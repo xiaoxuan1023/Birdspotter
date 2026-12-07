@@ -1,0 +1,265 @@
+{
+  "hotspots": [
+    {
+      "locality_id": "L612903",
+      "name": "Erie Marsh Preserve/Gun Club (no access Sep 1-Jan 1)",
+      "state": "US-MI",
+      "latitude": 41.7642459,
+      "longitude": -83.4719821,
+      "seen": 231,
+      "checklists": 264,
+      "frequency": 0.875,
+      "score": 0.8296505436697721,
+      "ebird_url": "https://ebird.org/hotspot/L612903"
+    },
+    {
+      "locality_id": "L248057",
+      "name": "Pte. Mouillee SGA (permit required Sep 1-Dec 31)",
+      "state": "US-MI",
+      "latitude": 42.0364452,
+      "longitude": -83.2114657,
+      "seen": 432,
+      "checklists": 568,
+      "frequency": 0.7605633802816901,
+      "score": 0.7237922660442735,
+      "ebird_url": "https://ebird.org/hotspot/L248057"
+    },
+    {
+      "locality_id": "L3648321",
+      "name": "Mackinaw Straits Hawk Watch site",
+      "state": "US-MI",
+      "latitude": 45.7792961,
+      "longitude": -84.7416955,
+      "seen": 60,
+      "checklists": 73,
+      "frequency": 0.821917808219178,
+      "score": 0.7187805780985462,
+      "ebird_url": "https://ebird.org/hotspot/L3648321"
+    }
+  ],
+  "multi_hotspots": [
+    {
+      "locality_id": "L248057",
+      "name": "Pte. Mouillee SGA (permit required Sep 1-Dec 31)",
+      "state": "US-MI",
+      "latitude": 42.0364452,
+      "longitude": -83.2114657,
+      "checklists": 568,
+      "seen": 815,
+      "frequency": 0.7174295774647887,
+      "score": 0.6792441664567075,
+      "coverage": 2,
+      "target_count": 2,
+      "bird_details": [
+        {
+          "common": "Bald Eagle",
+          "scientific": "Haliaeetus leucocephalus",
+          "seen": 432,
+          "frequency": 0.7605633802816901
+        },
+        {
+          "common": "Osprey",
+          "scientific": "Pandion haliaetus",
+          "seen": 383,
+          "frequency": 0.6742957746478874
+        }
+      ],
+      "ebird_url": "https://ebird.org/hotspot/L248057"
+    },
+    {
+      "locality_id": "L3648321",
+      "name": "Mackinaw Straits Hawk Watch site",
+      "state": "US-MI",
+      "latitude": 45.7792961,
+      "longitude": -84.7416955,
+      "checklists": 73,
+      "seen": 99,
+      "frequency": 0.678082191780822,
+      "score": 0.5698840139112437,
+      "coverage": 2,
+      "target_count": 2,
+      "bird_details": [
+        {
+          "common": "Bald Eagle",
+          "scientific": "Haliaeetus leucocephalus",
+          "seen": 60,
+          "frequency": 0.821917808219178
+        },
+        {
+          "common": "Osprey",
+          "scientific": "Pandion haliaetus",
+          "seen": 39,
+          "frequency": 0.5342465753424658
+        }
+      ],
+      "ebird_url": "https://ebird.org/hotspot/L3648321"
+    },
+    {
+      "locality_id": "L612903",
+      "name": "Erie Marsh Preserve/Gun Club (no access Sep 1-Jan 1)",
+      "state": "US-MI",
+      "latitude": 41.7642459,
+      "longitude": -83.4719821,
+      "checklists": 264,
+      "seen": 301,
+      "frequency": 0.5700757575757576,
+      "score": 0.5225994383895648,
+      "coverage": 2,
+      "target_count": 2,
+      "bird_details": [
+        {
+          "common": "Bald Eagle",
+          "scientific": "Haliaeetus leucocephalus",
+          "seen": 231,
+          "frequency": 0.875
+        },
+        {
+          "common": "Osprey",
+          "scientific": "Pandion haliaetus",
+          "seen": 70,
+          "frequency": 0.26515151515151514
+        }
+      ],
+      "ebird_url": "https://ebird.org/hotspot/L612903"
+    }
+  ],
+  "new_birds": [
+    {
+      "id": 8,
+      "common": "Blue Jay",
+      "scientific": "Cyanocitta cristata",
+      "score": 0.4235888881172452,
+      "checklists": 3219053,
+      "evidence": [
+        {
+          "common": "Northern Cardinal",
+          "scientific": "Cardinalis cardinalis",
+          "shared": 2290073,
+          "jaccard": 0.48116326862068753
+        },
+        {
+          "common": "American Robin",
+          "scientific": "Turdus migratorius",
+          "shared": 1956166,
+          "jaccard": 0.3660145076138029
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "common": "Red-bellied Woodpecker",
+      "scientific": "Melanerpes carolinus",
+      "score": 0.3786709662243886,
+      "checklists": 2476820,
+      "evidence": [
+        {
+          "common": "Northern Cardinal",
+          "scientific": "Cardinalis cardinalis",
+          "shared": 1981655,
+          "jaccard": 0.4581187598771603
+        },
+        {
+          "common": "American Robin",
+          "scientific": "Turdus migratorius",
+          "shared": 1510469,
+          "jaccard": 0.29922317257161696
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "common": "Song Sparrow",
+      "scientific": "Melospiza melodia",
+      "score": 0.35190577785490357,
+      "checklists": 3489068,
+      "evidence": [
+        {
+          "common": "American Robin",
+          "scientific": "Turdus migratorius",
+          "shared": 2173440,
+          "jaccard": 0.40269433757407713
+        },
+        {
+          "common": "Northern Cardinal",
+          "scientific": "Cardinalis cardinalis",
+          "shared": 1693959,
+          "jaccard": 0.30111721813573
+        }
+      ]
+    }
+  ],
+  "similar_birds": [
+    {
+      "id": 40,
+      "common": "Mallard",
+      "scientific": "Anas platyrhynchos",
+      "score": 0.8289420607885976,
+      "checklists": 3393399,
+      "evidence": [
+        {
+          "state": "US-AK",
+          "month": 4,
+          "contribution": 0.008308610834516046
+        },
+        {
+          "state": "US-AK",
+          "month": 3,
+          "contribution": 0.006693186155126441
+        },
+        {
+          "state": "US-AK",
+          "month": 1,
+          "contribution": 0.0066020500666811605
+        }
+      ]
+    },
+    {
+      "id": 89,
+      "common": "Canada Goose",
+      "scientific": "Branta canadensis",
+      "score": 0.8177413315765781,
+      "checklists": 3422180,
+      "evidence": [
+        {
+          "state": "US-IA",
+          "month": 2,
+          "contribution": 0.008508151189032202
+        },
+        {
+          "state": "US-IA",
+          "month": 3,
+          "contribution": 0.0072548617210455415
+        },
+        {
+          "state": "US-IA",
+          "month": 12,
+          "contribution": 0.007131873662581918
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "common": "American Crow",
+      "scientific": "Corvus brachyrhynchos",
+      "score": 0.7820528050026265,
+      "checklists": 3768244,
+      "evidence": [
+        {
+          "state": "US-IA",
+          "month": 2,
+          "contribution": 0.006015215243439222
+        },
+        {
+          "state": "US-IA",
+          "month": 12,
+          "contribution": 0.005158369624554947
+        },
+        {
+          "state": "US-MN",
+          "month": 3,
+          "contribution": 0.005093368761580705
+        }
+      ]
+    }
+  ]
+}

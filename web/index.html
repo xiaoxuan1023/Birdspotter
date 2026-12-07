@@ -1,0 +1,22 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BirdSpotter · 下一次观鸟</title><link rel="stylesheet" href="/style.css"></head><body><main>
+<header><div class="eyebrow">SI 507 · 美国公共观鸟热点 · 2023–2025</div><h1>BirdSpotter<span>下一次观鸟，从这里开始。</span></h1><p id="scope" class="subtle" role="status">正在读取数据…</p></header>
+<nav aria-label="推荐功能"><button class="tab active" data-mode="hotspots">① 想看鸟，去哪里</button><button class="tab" data-mode="new">② 看过这些，再找什么</button><button class="tab" data-mode="similar">③ 哪些鸟分布相似</button></nav>
+<section class="panel"><h2 id="title">选择想看的鸟</h2><p id="intro" class="subtle"></p>
+<form id="lookup" class="search"><label for="query">搜索英文名或学名</label><div class="row"><input id="query" placeholder="例如 Bald Eagle" required><button type="submit">搜索</button></div></form>
+<div class="row search-results"><label for="matches">搜索结果</label><select id="matches"><option value="">请先搜索鸟类</option></select><button id="add" class="secondary" type="button">添加</button></div>
+<div id="selected" class="chips" aria-label="已选鸟类"></div>
+<form id="recommend"><div class="fields">
+<label class="location-field">州<select id="state"><option value="">全美国</option></select></label><label class="location-field">月份<select id="month"><option value="0">全年</option></select></label>
+<label id="minimum-label">最少完整清单<input id="minimum" type="number" min="1" value="20" required></label>
+<label id="shared-label" hidden>最少共现清单<input id="min-shared" type="number" min="1" value="5"></label>
+<label>返回数量<input id="top" type="number" min="1" max="100" value="10" required></label>
+<label>算法<select id="algorithm"></select></label></div>
+<label id="all-label" class="checkbox"><input id="require-all" type="checkbox">只显示全部目标鸟都有历史记录的热点</label>
+<div class="actions"><button id="run" type="submit">推荐热点</button><button id="compare" class="secondary" type="button">对比两种算法</button><button id="example" class="text-button" type="button">试用一个例子</button></div></form>
+</section>
+<p id="message" role="status" aria-live="polite"></p><div id="comparison" class="comparison" hidden></div><div id="results" class="cards"></div>
+<section class="panel explanation"><h2>这个结果是什么意思？</h2><p id="explanation"></p>
+<details><summary>三个功能的区别与使用提示</summary><table><thead><tr><th>你想解决的问题</th><th>输入</th><th>结果依据</th></tr></thead><tbody><tr><td>找地点</td><td>想看的鸟，可多选</td><td>各热点的历史记录频率、样本量和目标覆盖数量</td></tr><tr><td>找下一只新鸟</td><td>已经看过的鸟，可多选</td><td>同一份完整观鸟清单中的共同出现关系；排除已看鸟</td></tr><tr><td>找分布相似的鸟</td><td>一只鸟</td><td>不同州、不同月份的记录频率模式</td></tr></tbody></table><p>新鸟和相似鸟卡片上的“去哪里看”可以继续调用地点推荐。推荐依据历史数据，不保证下一次能看到鸟；也没有按路程、天气或交通条件排序。</p></details>
+<details><summary>数据与算法说明</summary><p>只使用完整清单；同行共享清单合并为一组。486 组日期冲突在全国数据中统一取最早日期。源数据不含空清单及被筛掉全部物种的清单，历史频率的分母可能偏低。新鸟的共现关系按全美数据评分，州和月份仅用于筛选有当地记录的候选鸟。分布相似度使用“州 × 月份”频率向量的余弦相似度。</p><p>算法对比使用同一输入与同一评分，网页计时重复三次取中位数，适合查看单次查询；正式重复实验和 2025 年留出评估结果见项目中的 results_complete 与 evaluation 文件夹。算法快不快与推荐质量好不好分别评估。</p></details>
+</section><footer>历史记录频率、关联得分、分布相似度是三个不同指标。它们都不是未来看到鸟的概率。</footer>
+</main><script src="/ui.js"></script></body></html>

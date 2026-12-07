@@ -1,0 +1,24 @@
+{
+  "state_month_effort_bins": 612,
+  "effort_exact_match": true,
+  "species": [
+    {
+      "name": "American Robin",
+      "bins": 600,
+      "detection_counts_exact": true,
+      "max_normalized_value_difference": 2.7755575615628914e-17
+    },
+    {
+      "name": "Bald Eagle",
+      "bins": 600,
+      "detection_counts_exact": true,
+      "max_normalized_value_difference": 1.3877787807814457e-16
+    },
+    {
+      "name": "Snowy Owl",
+      "bins": 105,
+      "detection_counts_exact": true,
+      "max_normalized_value_difference": 0.0
+    }
+  ]
+}

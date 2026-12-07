@@ -5,6 +5,7 @@ from contextlib import closing
 import datetime as dt
 import gzip
 import heapq
+from itertools import groupby
 import json
 import math
 import os
@@ -200,7 +201,7 @@ def search_birds(db, query):
 
 
 def rank_key(row):
-    return (-row['score'], -row['seen'], row['locality_id'])
+    return (-row.get('coverage', 1), -row['score'], -row['seen'], row['locality_id'])
 
 
 class _HeapItem:
@@ -272,16 +273,69 @@ def recommend(db, bird, month=0, state='', minimum=20, top=10, algorithm='heap')
         stream.close()
 
 
+def multi_candidates(db, birds, month=0, state='', minimum=20, require_all=False):
+    """Stream each hotspot's target coverage and average per-target Wilson score.
+
+    SQLite orders target detections by hotspot; Python keeps at most one group
+    (up to twenty species), then the Top-K selector keeps at most K hotspots.
+    """
+    if not 0 <= month <= 12 or minimum < 1:
+        raise ValueError('month: 0–12; minimum: >=1')
+    if isinstance(birds,str):birds=[birds]
+    if not birds or len(birds)>20:raise ValueError('Choose 1–20 target species')
+    state=state.strip().upper()
+    if state and not state.startswith('US-'):state='US-'+state
+    with closing(connect_read(db)) as con:
+        targets={}
+        for name in birds:
+            rows=con.execute('SELECT * FROM birds WHERE common=? COLLATE NOCASE OR scientific=? COLLATE NOCASE',(name,name)).fetchall()
+            if len(rows)!=1:raise ValueError('Unknown or ambiguous species: '+name)
+            targets[rows[0]['id']]=dict(rows[0])
+        ordered=sorted(targets.values(),key=lambda r:r['scientific'])
+        marks=','.join('?' for _ in ordered)
+        query=f'''SELECT s.bird,s.hotspot,s.seen,e.checklists,h.locality_id,h.name,h.state,h.latitude,h.longitude
+          FROM sightings s JOIN effort e ON e.hotspot=s.hotspot AND e.month=s.month
+          JOIN hotspots h ON h.id=s.hotspot WHERE s.bird IN ({marks}) AND s.month=? AND e.checklists>=?'''
+        params=[r['id'] for r in ordered]+[month,minimum]
+        if state:query+=' AND h.state=?';params.append(state)
+        query+=' ORDER BY s.hotspot,s.bird'
+        con.execute('PRAGMA temp_store=FILE')
+        cursor=con.execute(query,params)
+        try:
+            for _,group in groupby(cursor,key=lambda r:r['hotspot']):
+                rows=list(group);first=rows[0];observed={r['bird']:r['seen'] for r in rows}
+                if require_all and len(observed)!=len(ordered):continue
+                n=first['checklists'];details=[];scores=[]
+                for target in ordered:
+                    count=observed.get(target['id'],0);p=count/n;z=1.96
+                    score=(p+z*z/(2*n)-z*math.sqrt(p*(1-p)/n+z*z/(4*n*n)))/(1+z*z/n) if count else 0.0
+                    scores.append(score)
+                    details.append(dict(common=target['common'],scientific=target['scientific'],seen=count,frequency=p))
+                item={k:first[k] for k in ['locality_id','name','state','latitude','longitude','checklists']}
+                item.update(seen=sum(observed.values()),frequency=sum(observed.values())/(n*len(ordered)),
+                            score=math.fsum(scores)/len(ordered),coverage=len(observed),target_count=len(ordered),
+                            bird_details=details,ebird_url='https://ebird.org/hotspot/'+first['locality_id'])
+                yield item
+        finally:cursor.close()
+
+
+def recommend_multi(db,birds,month=0,state='',minimum=20,top=10,algorithm='heap',require_all=False):
+    stream=multi_candidates(db,birds,month,state,minimum,require_all)
+    try:return select_top(stream,top,algorithm)
+    finally:stream.close()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest='command', required=True)
     p = sub.add_parser('build'); p.add_argument('--input',required=True); p.add_argument('--db',required=True)
     p.add_argument('--limit', type=int); p.add_argument('--batch-size',type=int,default=50000)
     p = sub.add_parser('search'); p.add_argument('query'); p.add_argument('--db',required=True)
-    p = sub.add_parser('recommend'); p.add_argument('bird'); p.add_argument('--db',required=True)
+    p = sub.add_parser('recommend'); p.add_argument('bird',nargs='+'); p.add_argument('--db',required=True)
     p.add_argument('--month',type=int,default=0); p.add_argument('--state',default='')
     p.add_argument('--minimum',type=int,default=20); p.add_argument('--top',type=int,default=10)
     p.add_argument('--algorithm',choices=['sort','heap'],default='heap')
+    p.add_argument('--require-all',action='store_true')
     p = sub.add_parser('info'); p.add_argument('--db',required=True)
     args = parser.parse_args()
     try:
@@ -290,8 +344,12 @@ def main():
             return
         if args.command == 'search': result = search_birds(args.db,args.query)
         elif args.command == 'info': result = metadata(args.db)
-        else: result = dict(metadata=metadata(args.db), algorithm=args.algorithm,
-                            results=recommend(args.db,args.bird,args.month,args.state,args.minimum,args.top,args.algorithm))
+        else:
+            function=recommend if len(args.bird)==1 else recommend_multi
+            target=args.bird[0] if len(args.bird)==1 else args.bird
+            options={'require_all':args.require_all} if len(args.bird)>1 else {}
+            result = dict(metadata=metadata(args.db), algorithm=args.algorithm,
+                          results=function(args.db,target,args.month,args.state,args.minimum,args.top,args.algorithm,**options))
         print(json.dumps(result,ensure_ascii=False,indent=2))
     except (ValueError,OSError,sqlite3.Error) as exc:
         parser.exit(1, f'Error: {exc}\n')

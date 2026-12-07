@@ -1,0 +1,130 @@
+{
+  "protocol": {
+    "train_years": [
+      2023,
+      2024
+    ],
+    "test_years": [
+      2025
+    ],
+    "seed": 507,
+    "k": 10,
+    "min_shared": 5,
+    "sampled_cases": 1500,
+    "evaluated_cases": 1500,
+    "excluded_cases": 0,
+    "excluded_cold_start_occurrences": 0,
+    "observed_rule": "Shuffle known species; expose up to 10 (at most half); hide the rest.",
+    "warm_start": "Only species with >=5 training checklist groups are evaluated.",
+    "leakage_control": "Only train graph/profiles are used by the recommender. Date-conflict groups crossing the split are excluded."
+  },
+  "new_birds": {
+    "cooccurrence_graph": {
+      "precision": 0.3314666666666667,
+      "recall": 0.3229431859209553,
+      "hit_rate": 0.908,
+      "mrr": 0.6566679894179894
+    },
+    "global_popularity": {
+      "precision": 0.2482,
+      "recall": 0.23633905514361672,
+      "hit_rate": 0.8233333333333334,
+      "mrr": 0.48439629629629627
+    },
+    "random": {
+      "precision": 0.012133333333333335,
+      "recall": 0.010384473087095834,
+      "hit_rate": 0.11,
+      "mrr": 0.031815079365079366
+    }
+  },
+  "distribution_stability": {
+    "queries": 60,
+    "common_species": 874,
+    "mean_overlap_at_k": 0.6916666666666667,
+    "random_overlap_at_k": 0.011666666666666667
+  },
+  "examples": [
+    {
+      "observed": [
+        "American Robin",
+        "Canada Goose",
+        "Gray Catbird",
+        "Eastern Screech-Owl"
+      ],
+      "hidden": [
+        "Killdeer",
+        "Great Blue Heron",
+        "Song Sparrow",
+        "Northern Cardinal",
+        "Great Horned Owl"
+      ],
+      "recommended": [
+        "Northern Cardinal",
+        "Song Sparrow",
+        "Blue Jay",
+        "Red-winged Blackbird",
+        "American Goldfinch",
+        "Mallard",
+        "Mourning Dove",
+        "American Crow",
+        "Red-bellied Woodpecker",
+        "Downy Woodpecker"
+      ]
+    },
+    {
+      "observed": [
+        "American Black Duck",
+        "Canada Goose",
+        "Mallard"
+      ],
+      "hidden": [
+        "Northern Cardinal",
+        "American Herring Gull",
+        "Mute Swan",
+        "Trumpeter Swan"
+      ],
+      "recommended": [
+        "Song Sparrow",
+        "Red-winged Blackbird",
+        "American Robin",
+        "American Crow",
+        "European Starling",
+        "Great Blue Heron",
+        "Ring-billed Gull",
+        "Mourning Dove",
+        "Northern Cardinal",
+        "Blue Jay"
+      ]
+    },
+    {
+      "observed": [
+        "Golden-crowned Kinglet",
+        "Song Sparrow"
+      ],
+      "hidden": [
+        "Dark-eyed Junco",
+        "Red-winged Blackbird"
+      ],
+      "recommended": [
+        "American Robin",
+        "American Crow",
+        "Red-winged Blackbird",
+        "American Goldfinch",
+        "Northern Cardinal",
+        "Canada Goose",
+        "Mallard",
+        "White-throated Sparrow",
+        "Northern Flicker",
+        "Downy Woodpecker"
+      ]
+    }
+  ],
+  "limitations": [
+    "Hidden species from the same checklist are a proxy, not user satisfaction or future discovery.",
+    "The graph uses global co-occurrence; the experiment does not evaluate personalized travel preferences.",
+    "Cold-start species and checklists with too few known species are excluded.",
+    "Distribution overlap measures temporal stability, not biological similarity ground truth.",
+    "Hotspot rankings are historical summaries; future hotspot success was not evaluated here."
+  ]
+}

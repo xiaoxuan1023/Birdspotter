@@ -1,0 +1,420 @@
+{
+  "environment": {
+    "python": "3.14.7",
+    "platform": "macOS-27.0-arm64-arm-64bit-Mach-O",
+    "repeats": 5
+  },
+  "knowledge_load_ms": 380.74762499309145,
+  "metadata": {
+    "status": "ready",
+    "schema_kind": "bird_knowledge",
+    "schema_version": 1,
+    "sample": false,
+    "source": "us_birds_2023_2025.tsv.gz",
+    "source_bytes": 9271129175,
+    "gzip_verified": true,
+    "stats": {
+      "rows_read": 248722570,
+      "complete_rows": 237872292,
+      "incomplete_rows": 10850278,
+      "out_of_scope": 0,
+      "species": 1037,
+      "hotspots": 144715,
+      "unique_complete_checklists": 10407182,
+      "unique_detections": 183996881,
+      "date_conflict_groups": 486,
+      "temporal_boundary_conflicts": 4,
+      "train_checklists": 6763465,
+      "test_checklists": 3643713,
+      "graph_edges": 215321,
+      "profile_dimensions": 612,
+      "evaluation_cases": 6717
+    },
+    "splits": {
+      "full": "2023–2025",
+      "train": "2023–2024",
+      "test": "2025"
+    },
+    "temporal_rule": "Groups crossing the 2024/2025 boundary are excluded from train and test, retained in full.",
+    "date_conflict_policy": "Earliest observed date per hotspot/checklist group.",
+    "sampling": "2025 groups with >=4 species and stable hash modulo 512 equal to zero; capped at 10000.",
+    "graph_weight": "Jaccard = shared/(marginal_a+marginal_b-shared)",
+    "profile": "State × month encounter frequency, L2 normalized for cosine similarity.",
+    "native_elapsed_seconds": 249,
+    "elapsed_seconds": 255,
+    "validation": {
+      "invalid_edges": 0,
+      "invalid_profiles": 0,
+      "invalid_norms": 0,
+      "marginal_profile_mismatch": 0,
+      "full_effort_mismatch": 0,
+      "train_effort_mismatch": 0,
+      "test_effort_mismatch": 0,
+      "detection_total_mismatch": 0,
+      "sqlite_quick_check": "ok",
+      "national_counts_match": true
+    }
+  },
+  "records": [
+    {
+      "feature": "1_hotspots",
+      "case": "American Robin / nationwide / all months",
+      "algorithm": "sort",
+      "identical": true,
+      "result_count": 10,
+      "median_ms": 557.535792,
+      "min_ms": 555.440708,
+      "max_ms": 558.973208,
+      "python_peak_bytes": 47799619,
+      "runs_ms": [
+        557.535792,
+        556.2715,
+        555.440708,
+        558.973208,
+        558.737959
+      ]
+    },
+    {
+      "feature": "1_hotspots",
+      "case": "American Robin / nationwide / all months",
+      "algorithm": "heap",
+      "identical": true,
+      "result_count": 10,
+      "median_ms": 446.31075,
+      "min_ms": 435.645916,
+      "max_ms": 459.815709,
+      "python_peak_bytes": 20793,
+      "runs_ms": [
+        444.630375,
+        446.823167,
+        459.815709,
+        435.645916,
+        446.31075
+      ]
+    },
+    {
+      "feature": "1_multi_hotspots",
+      "case": "Bald Eagle + Osprey / MI / May",
+      "algorithm": "sort",
+      "identical": true,
+      "result_count": 10,
+      "median_ms": 112.722166,
+      "min_ms": 112.340583,
+      "max_ms": 113.974583,
+      "python_peak_bytes": 819906,
+      "runs_ms": [
+        112.934208,
+        113.974583,
+        112.722166,
+        112.428792,
+        112.340583
+      ]
+    },
+    {
+      "feature": "1_multi_hotspots",
+      "case": "Bald Eagle + Osprey / MI / May",
+      "algorithm": "heap",
+      "identical": true,
+      "result_count": 10,
+      "median_ms": 112.943875,
+      "min_ms": 112.040375,
+      "max_ms": 116.011875,
+      "python_peak_bytes": 37602,
+      "runs_ms": [
+        112.943875,
+        112.831625,
+        113.299209,
+        116.011875,
+        112.040375
+      ]
+    },
+    {
+      "feature": "2_new_birds",
+      "case": "American Robin + Northern Cardinal",
+      "algorithm": "scan",
+      "identical": true,
+      "result_count": 10,
+      "median_ms": 0.897584,
+      "min_ms": 0.890792,
+      "max_ms": 0.901083,
+      "python_peak_bytes": 153608,
+      "runs_ms": [
+        0.898458,
+        0.890792,
+        0.894667,
+        0.897584,
+        0.901083
+      ],
+      "operations": 1914,
+      "candidates_scored": 872,
+      "eligible": 957,
+      "seeds": [
+        55,
+        3
+      ]
+    },
+    {
+      "feature": "2_new_birds",
+      "case": "American Robin + Northern Cardinal",
+      "algorithm": "adjacency",
+      "identical": true,
+      "result_count": 10,
+      "median_ms": 0.78025,
+      "min_ms": 0.773375,
+      "max_ms": 0.798791,
+      "python_peak_bytes": 223160,
+      "runs_ms": [
+        0.798791,
+        0.790375,
+        0.78025,
+        0.777333,
+        0.773375
+      ],
+      "operations": 1692,
+      "candidates_scored": 872,
+      "eligible": 957,
+      "seeds": [
+        55,
+        3
+      ]
+    },
+    {
+      "feature": "2_new_birds",
+      "case": "Bald Eagle + Osprey",
+      "algorithm": "scan",
+      "identical": true,
+      "result_count": 10,
+      "median_ms": 0.887542,
+      "min_ms": 0.884041,
+      "max_ms": 0.894625,
+      "python_peak_bytes": 147528,
+      "runs_ms": [
+        0.88725,
+        0.894625,
+        0.884041,
+        0.887542,
+        0.888625
+      ],
+      "operations": 1914,
+      "candidates_scored": 820,
+      "eligible": 957,
+      "seeds": [
+        2,
+        134
+      ]
+    },
+    {
+      "feature": "2_new_birds",
+      "case": "Bald Eagle + Osprey",
+      "algorithm": "adjacency",
+      "identical": true,
+      "result_count": 10,
+      "median_ms": 0.768,
+      "min_ms": 0.749542,
+      "max_ms": 0.777333,
+      "python_peak_bytes": 218584,
+      "runs_ms": [
+        0.777333,
+        0.765792,
+        0.749542,
+        0.768208,
+        0.768
+      ],
+      "operations": 1657,
+      "candidates_scored": 820,
+      "eligible": 957,
+      "seeds": [
+        2,
+        134
+      ]
+    },
+    {
+      "feature": "2_new_birds",
+      "case": "Snowy Owl",
+      "algorithm": "scan",
+      "identical": true,
+      "result_count": 10,
+      "median_ms": 0.491542,
+      "min_ms": 0.488792,
+      "max_ms": 0.509959,
+      "python_peak_bytes": 63472,
+      "runs_ms": [
+        0.509959,
+        0.495708,
+        0.491542,
+        0.488792,
+        0.490792
+      ],
+      "operations": 958,
+      "candidates_scored": 261,
+      "eligible": 958,
+      "seeds": [
+        703
+      ]
+    },
+    {
+      "feature": "2_new_birds",
+      "case": "Snowy Owl",
+      "algorithm": "adjacency",
+      "identical": true,
+      "result_count": 10,
+      "median_ms": 0.288167,
+      "min_ms": 0.287083,
+      "max_ms": 0.29425,
+      "python_peak_bytes": 87952,
+      "runs_ms": [
+        0.29425,
+        0.288167,
+        0.287083,
+        0.2915,
+        0.287166
+      ],
+      "operations": 374,
+      "candidates_scored": 261,
+      "eligible": 958,
+      "seeds": [
+        703
+      ]
+    },
+    {
+      "feature": "3_similar_birds",
+      "case": "American Robin",
+      "algorithm": "scan",
+      "identical": true,
+      "result_count": 10,
+      "median_ms": 65.802875,
+      "min_ms": 65.741334,
+      "max_ms": 66.977125,
+      "python_peak_bytes": 261192,
+      "runs_ms": [
+        66.506834,
+        66.977125,
+        65.802875,
+        65.78025,
+        65.741334
+      ],
+      "operations": 574800,
+      "candidates_scored": 900,
+      "eligible": 958,
+      "target": 3
+    },
+    {
+      "feature": "3_similar_birds",
+      "case": "American Robin",
+      "algorithm": "inverted",
+      "identical": true,
+      "result_count": 10,
+      "median_ms": 31.03925,
+      "min_ms": 29.31525,
+      "max_ms": 31.625209,
+      "python_peak_bytes": 5302624,
+      "runs_ms": [
+        31.320958,
+        31.03925,
+        30.707833,
+        31.625209,
+        29.31525
+      ],
+      "operations": 157455,
+      "candidates_scored": 900,
+      "eligible": 958,
+      "target": 3
+    },
+    {
+      "feature": "3_similar_birds",
+      "case": "Bald Eagle",
+      "algorithm": "scan",
+      "identical": true,
+      "result_count": 10,
+      "median_ms": 66.437209,
+      "min_ms": 65.820208,
+      "max_ms": 66.75925,
+      "python_peak_bytes": 260144,
+      "runs_ms": [
+        66.398625,
+        66.437209,
+        66.561209,
+        66.75925,
+        65.820208
+      ],
+      "operations": 574800,
+      "candidates_scored": 900,
+      "eligible": 958,
+      "target": 2
+    },
+    {
+      "feature": "3_similar_birds",
+      "case": "Bald Eagle",
+      "algorithm": "inverted",
+      "identical": true,
+      "result_count": 10,
+      "median_ms": 30.968958,
+      "min_ms": 30.860708,
+      "max_ms": 31.168083,
+      "python_peak_bytes": 5302624,
+      "runs_ms": [
+        31.154416,
+        31.168083,
+        30.968958,
+        30.860708,
+        30.959208
+      ],
+      "operations": 157455,
+      "candidates_scored": 900,
+      "eligible": 958,
+      "target": 2
+    },
+    {
+      "feature": "3_similar_birds",
+      "case": "Snowy Owl",
+      "algorithm": "scan",
+      "identical": true,
+      "result_count": 10,
+      "median_ms": 13.653292,
+      "min_ms": 13.633959,
+      "max_ms": 13.824625,
+      "python_peak_bytes": 135536,
+      "runs_ms": [
+        13.637167,
+        13.719791,
+        13.633959,
+        13.653292,
+        13.824625
+      ],
+      "operations": 100590,
+      "candidates_scored": 718,
+      "eligible": 958,
+      "target": 703
+    },
+    {
+      "feature": "3_similar_birds",
+      "case": "Snowy Owl",
+      "algorithm": "inverted",
+      "identical": true,
+      "result_count": 10,
+      "median_ms": 5.737167,
+      "min_ms": 5.330958,
+      "max_ms": 6.391167,
+      "python_peak_bytes": 929176,
+      "runs_ms": [
+        5.737167,
+        5.330958,
+        5.331042,
+        6.067292,
+        6.391167
+      ],
+      "operations": 22742,
+      "candidates_scored": 718,
+      "eligible": 958,
+      "target": 703
+    }
+  ],
+  "methodology": [
+    "Warm each query before timing; run repeated timings without tracemalloc.",
+    "Measure Python allocation peak separately; not total RSS or native SQLite memory.",
+    "Both algorithms share the same immutable model and deterministic tie-breaking.",
+    "Fixed model/inverted-index construction and disk preprocessing are excluded from query timing.",
+    "First-feature cases include SQL/scoring/Top-K; graph/profile cases include scoring and explanations.",
+    "Algorithm order is fixed; small differences can be noise. Graph density and vector sparsity affect benefits."
+  ]
+}

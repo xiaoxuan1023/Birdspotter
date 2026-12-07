@@ -1,6 +1,7 @@
 // Optional full-data aggregation helper. App/query code remains Python.
 #include <algorithm>
 #include <chrono>
+#include <cmath>
 #include <cstdio>
 #include <cstdint>
 #include <fstream>
@@ -49,7 +50,9 @@ struct Statement {
 };
 int main(int argc,char**argv){
  try{
-  if(argc!=5)throw runtime_error("usage: native INPUT STAGING_DB SHARD_DIR LIMIT(0=all)");
+  if(argc!=5 && argc!=6)throw runtime_error("usage: native INPUT STAGING_DB SHARD_DIR LIMIT(0=all) [knowledge]");
+  bool knowledge=argc==6 && string(argv[5])=="knowledge";
+  if(argc==6 && !knowledge)throw runtime_error("Unknown native mode");
   string source=argv[1],dbpath=argv[2],dir=argv[3]; uint64_t limit=number(argv[4]);
   if(fs::exists(dbpath)||fs::exists(dir))throw runtime_error("Output or shard directory exists");
   fs::create_directories(dir);
@@ -105,6 +108,22 @@ int main(int argc,char**argv){
    if(total%1000000==0)cout<<"{\"phase\":\"partition\",\"rows_read\":"<<total<<",\"complete_rows\":"<<complete<<",\"elapsed_seconds\":"<<elapsed()<<"}"<<endl;
   }
   int code=gzclose(input);if(code!=Z_OK)throw runtime_error("gzip close/integrity error");for(auto& f:shards){f.close();if(f.fail())throw runtime_error("Shard flush failed");}
+  // Knowledge mode reuses exact checklist deduplication, without retaining hotspot aggregates.
+  size_t B=birds.size()+1;
+  if(knowledge && B>5001)throw runtime_error("Knowledge species matrix guard exceeded");
+  map<string,size_t> stateids;
+  for(auto& h:hots)stateids.emplace(h.state,0);
+  size_t st=0;for(auto& item:stateids)item.second=st++;
+  size_t F=stateids.size()*12;
+  vector<size_t> hotstate(hots.size()+1);
+  for(size_t j=0;j<hots.size();j++)hotstate[j+1]=stateids.at(hots[j].state);
+  vector<vector<uint64_t>> pairs(knowledge?2:0,vector<uint64_t>(knowledge?B*B:0,0));
+  vector<vector<uint64_t>> margins(knowledge?3:0,vector<uint64_t>(B,0));
+  vector<vector<uint64_t>> regionEffort(knowledge?3:0,vector<uint64_t>(F,0));
+  vector<vector<uint64_t>> profileCounts(knowledge?3:0,vector<uint64_t>(knowledge?B*F:0,0));
+  struct Eval {string state,token,birds;uint32_t month;};
+  vector<Eval> evaluation;
+  uint64_t temporalConflicts=0;uint64_t splitEvents[3]={0,0,0};
   unordered_map<uint64_t,uint64_t> effort,sightings;
   uint64_t eventcount=0,detectioncount=0,conflicts=0;
   auto increment=[&](auto& values,uint64_t key){++values[key];if(values.size()>50000000)throw runtime_error("Aggregate memory guard exceeded (50m keys)");};
@@ -118,9 +137,29 @@ int main(int argc,char**argv){
     size_t end=i;uint32_t first=rows[i].date,last=first,hid=rows[i].hotspot;
     while(end<rows.size()&&rows[end].event==rows[i].event&&rows[end].hotspot==hid){first=min(first,rows[end].date);last=max(last,rows[end].date);++end;}
     if(first!=last)++conflicts;++eventcount;uint32_t month=(first/100)%100;
-    increment(effort,(uint64_t(hid)<<4)|month);increment(effort,uint64_t(hid)<<4);
-    uint32_t previous=0;
-    for(size_t j=i;j<end;j++)if(rows[j].bird!=previous){previous=rows[j].bird;++detectioncount;uint64_t key=(uint64_t(previous)<<32)|(uint64_t(hid)<<4);increment(sightings,key|month);increment(sightings,key);}
+    if(!knowledge){increment(effort,(uint64_t(hid)<<4)|month);increment(effort,uint64_t(hid)<<4);}
+    uint32_t previous=0;vector<uint32_t> unique;
+    for(size_t j=i;j<end;j++)if(rows[j].bird!=previous){
+     previous=rows[j].bird;++detectioncount;
+     if(knowledge)unique.push_back(previous);
+     else {uint64_t key=(uint64_t(previous)<<32)|(uint64_t(hid)<<4);increment(sightings,key|month);increment(sightings,key);}
+    }
+    if(knowledge){
+     int phase=(first/10000<2025)?1:2;
+     if((first/10000<2025)!=(last/10000<2025)){phase=-1;++temporalConflicts;}
+     size_t feature=hotstate[hid]*12+month-1;
+     ++splitEvents[0];++regionEffort[0][feature];
+     if(phase>0){++splitEvents[phase];++regionEffort[phase][feature];}
+     for(auto bid:unique){++margins[0][bid];++profileCounts[0][bid*F+feature];if(phase>0){++margins[phase][bid];++profileCounts[phase][bid*F+feature];}}
+     for(size_t a=0;a<unique.size();a++)for(size_t b=a+1;b<unique.size();b++){
+      size_t pos=unique[a]*B+unique[b];++pairs[0][pos];if(phase==1)++pairs[1][pos];
+     }
+     uint64_t token=hash64(rows[i].event^(uint64_t(hid)<<32));
+     if(phase==2 && unique.size()>=4 && token%512==0 && evaluation.size()<10000){
+      string ids="[";for(size_t a=0;a<unique.size();a++){if(a)ids+=",";ids+=to_string(unique[a]);}ids+="]";
+      evaluation.push_back({hots[hid-1].state,to_string(token),ids,month});
+     }
+    }
     i=end;
    }
    fs::remove(path);
@@ -128,6 +167,24 @@ int main(int argc,char**argv){
   }
   fs::remove(dir);
   sqlite3* db=nullptr;if(sqlite3_open(dbpath.c_str(),&db)!=SQLITE_OK)throw runtime_error("Cannot create SQLite output");
+  if(knowledge){
+   sql(db,"PRAGMA journal_mode=DELETE; PRAGMA synchronous=NORMAL; BEGIN; CREATE TABLE birds(id INTEGER PRIMARY KEY,common TEXT NOT NULL,scientific TEXT NOT NULL UNIQUE); CREATE TABLE metadata(key TEXT PRIMARY KEY,value TEXT NOT NULL); CREATE TABLE marginals(split TEXT,bird INTEGER,checklists INTEGER,PRIMARY KEY(split,bird)) WITHOUT ROWID; CREATE TABLE edges(split TEXT,a INTEGER,b INTEGER,shared INTEGER,weight REAL,PRIMARY KEY(split,a,b)) WITHOUT ROWID; CREATE TABLE bins(split TEXT,id INTEGER,state TEXT,month INTEGER,checklists INTEGER,PRIMARY KEY(split,id)) WITHOUT ROWID; CREATE TABLE profiles(split TEXT,bird INTEGER,bin INTEGER,seen INTEGER,frequency REAL,value REAL,PRIMARY KEY(split,bird,bin)) WITHOUT ROWID; CREATE TABLE evaluation_cases(id INTEGER PRIMARY KEY,state TEXT,month INTEGER,token TEXT,birds TEXT);");
+   {Statement q(db,"INSERT INTO birds VALUES(?,?,?)");for(size_t a=0;a<birds.size();a++){q.integer(1,a+1);q.text(2,birds[a].common);q.text(3,birds[a].scientific);q.done();}}
+   string labels[3]={"full","train","test"};
+   {Statement q(db,"INSERT INTO marginals VALUES(?,?,?)");for(int phase=0;phase<3;phase++)for(size_t a=1;a<B;a++)if(margins[phase][a]){q.text(1,labels[phase]);q.integer(2,a);q.integer(3,margins[phase][a]);q.done();}}
+   uint64_t edgecount=0;
+   {Statement q(db,"INSERT INTO edges VALUES(?,?,?,?,?)");for(int phase=0;phase<2;phase++)for(size_t a=1;a<B;a++)for(size_t b=a+1;b<B;b++){uint64_t n=pairs[phase][a*B+b];if(!n)continue;q.text(1,labels[phase]);q.integer(2,a);q.integer(3,b);q.integer(4,n);q.real(5,double(n)/double(margins[phase][a]+margins[phase][b]-n));q.done();if(!phase)++edgecount;}}
+   {Statement q(db,"INSERT INTO bins VALUES(?,?,?,?,?)");for(int phase=0;phase<3;phase++)for(auto&[state,idx]:stateids)for(size_t m=0;m<12;m++){size_t f=idx*12+m;if(!regionEffort[phase][f])continue;q.text(1,labels[phase]);q.integer(2,f+1);q.text(3,state);q.integer(4,m+1);q.integer(5,regionEffort[phase][f]);q.done();}}
+   {Statement q(db,"INSERT INTO profiles VALUES(?,?,?,?,?,?)");for(int phase=0;phase<3;phase++)for(size_t a=1;a<B;a++){
+    double squares=0;for(size_t f=0;f<F;f++)if(profileCounts[phase][a*F+f]){double v=double(profileCounts[phase][a*F+f])/regionEffort[phase][f];squares+=v*v;}
+    if(squares==0)continue;double norm=sqrt(squares);
+    for(size_t f=0;f<F;f++)if(profileCounts[phase][a*F+f]){uint64_t n=profileCounts[phase][a*F+f];double frequency=double(n)/regionEffort[phase][f];q.text(1,labels[phase]);q.integer(2,a);q.integer(3,f+1);q.integer(4,n);q.real(5,frequency);q.real(6,frequency/norm);q.done();}
+   }}
+   {Statement q(db,"INSERT INTO evaluation_cases(state,month,token,birds) VALUES(?,?,?,?)");for(auto& e:evaluation){q.text(1,e.state);q.integer(2,e.month);q.text(3,e.token);q.text(4,e.birds);q.done();}}
+   sql(db,"COMMIT; CREATE INDEX edges_b ON edges(split,b); CREATE INDEX profiles_bin ON profiles(split,bin,bird); ANALYZE;");sqlite3_close(db);
+   ofstream stats(dbpath+".stats.json");stats<<"{\"rows_read\":"<<total<<",\"complete_rows\":"<<complete<<",\"incomplete_rows\":"<<incomplete<<",\"out_of_scope\":"<<outscope<<",\"species\":"<<birds.size()<<",\"hotspots\":"<<hots.size()<<",\"unique_complete_checklists\":"<<eventcount<<",\"unique_detections\":"<<detectioncount<<",\"date_conflict_groups\":"<<conflicts<<",\"temporal_boundary_conflicts\":"<<temporalConflicts<<",\"train_checklists\":"<<splitEvents[1]<<",\"test_checklists\":"<<splitEvents[2]<<",\"graph_edges\":"<<edgecount<<",\"profile_dimensions\":"<<F<<",\"evaluation_cases\":"<<evaluation.size()<<",\"elapsed_seconds\":"<<elapsed()<<"}"<<endl;
+   cout<<"Knowledge aggregation complete in "<<elapsed()<<" seconds."<<endl;return 0;
+  }
   sql(db,"PRAGMA journal_mode=DELETE; PRAGMA synchronous=NORMAL; PRAGMA cache_size=-65536; BEGIN; CREATE TABLE birds(id INTEGER PRIMARY KEY,common TEXT NOT NULL,scientific TEXT NOT NULL UNIQUE); CREATE TABLE hotspots(id INTEGER PRIMARY KEY,locality_id TEXT UNIQUE NOT NULL,name TEXT NOT NULL,state TEXT NOT NULL,latitude REAL,longitude REAL); CREATE TABLE effort(hotspot INTEGER,month INTEGER,checklists INTEGER); CREATE TABLE sightings(bird INTEGER,hotspot INTEGER,month INTEGER,seen INTEGER); CREATE TABLE metadata(key TEXT PRIMARY KEY,value TEXT NOT NULL);");
   {Statement s(db,"INSERT INTO birds VALUES(?,?,?)");for(size_t i=0;i<birds.size();i++){s.integer(1,i+1);s.text(2,birds[i].common);s.text(3,birds[i].scientific);s.done();}}
   {Statement s(db,"INSERT INTO hotspots VALUES(?,?,?,?,?,?)");for(size_t i=0;i<hots.size();i++){auto&h=hots[i];s.integer(1,i+1);s.text(2,h.id);s.text(3,h.name);s.text(4,h.state);s.real(5,h.lat);s.real(6,h.lon);s.done();}}

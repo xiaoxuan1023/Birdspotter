@@ -1,50 +1,57 @@
-# Validation — 2026-12-07
+# Validation — completed three-feature application
 
-## National aggregation
+## Nationwide data
 
-- Source: `data/us_birds_2023_2025.tsv.gz`, 9,271,129,175 compressed bytes; source size and modification time unchanged across the successful run.
-- Full gzip stream read successfully; CRC/integrity check passed.
-- 248,722,570 rows read; 237,872,292 complete-checklist records; 10,850,278 incomplete-checklist records excluded; 0 out-of-scope rows under the fields retained by the reduced input.
-- 1,037 species; 144,715 hotspots; 10,407,182 unique complete checklist groups; 183,996,881 unique bird/checklist detections.
-- 486 checklist groups had conflicting dates. Deterministic policy: assign the earliest observed group date to every detection in that hotspot/group. This is a cleaning rule, not evidence of the true observation date.
-- 1,143,451 effort rows; 41,020,172 sighting aggregate rows, including both monthly and all-month buckets.
-- Successful native aggregation and indexes: 381 seconds; complete pipeline including validation: 536 seconds on this machine.
-- Every sighting has a matching effort denominator; no sighting count exceeds its denominator; monthly counts sum to annual counts for both effort and sightings; annual totals match unique-checklist and unique-detection counters; SQLite `quick_check` returns `ok`.
-- Original observation data was not modified. Category, approved, locality type and country fields were removed upstream, so scope checks rely on the earlier filter for those fields; retained dates and US state codes were checked directly.
+The hotspot index processed 248,722,570 input rows from the reduced 2023–2025 U.S. public-hotspot file (9,271,129,175 compressed bytes). It contains 1,037 species, 144,715 hotspots, 10,407,182 unique complete checklist groups and 183,996,881 unique bird/checklist-group detections. Incomplete-checklist rows excluded: 10,850,278. Retained-field scope violations: zero.
 
-## Native/reference equivalence
+The knowledge build independently rescanned the same full source. Gzip CRC passed, source size/modification time remained unchanged, species IDs matched, and all full-data per-species marginal counts matched the national hotspot index. The graph has 215,321 undirected edges and profiles use 612 state/month dimensions. Successful knowledge build including validation: 255 seconds on this machine.
 
-Same source, first 250,000 rows:
+Full historical data use earliest group dates for 486 conflicting-date groups. Four groups cross the 2024/2025 split and are excluded from both train and test to avoid leaking future records. Training has 6,763,465 groups and test has 3,643,713; these plus the four excluded groups equal the full group count.
 
-| Table | Rows | Native versus Python |
-|---|---:|---|
-| birds | 793 | Exact match |
-| hotspots | 36,663 | Exact match, including quoted names and coordinates |
-| effort | 133,430 | Exact match |
-| sightings | 402,689 | Exact match |
+## Consistency and independent reference
 
-All build counters matched: 239,059 complete rows, 10,941 incomplete rows, 205,321 unique complete checklist groups, 238,463 detections, one group with date conflicts.
+- No graph shared count exceeds either species' marginal. Jaccard weights match integer counts.
+- Profile detections do not exceed matching regional effort; profile frequencies match counts/effort; vector squared norms equal one within floating-point tolerance.
+- Full/train/test effort totals and full detection totals match counters. SQLite `quick_check` passes.
+- Full-data effort denominators for all 612 state/month bins exactly match a separate aggregation of the original hotspot index.
+- Independent hotspot-index aggregations for American Robin, Bald Eagle and Snowy Owl exactly match all knowledge-profile detection counts. Maximum normalized-value differences are at most 1.4e-16. See `reports/profile_validation.json`.
+- Hand-calculated small fixtures independently verify graph weights, cosine values, shared-group deduplication, multi-target coverage and temporal boundaries. The bounded pure-Python reference matches native birds, marginals, edges, bins and profiles (float tolerance 1e-12).
+- The initial hotspot implementation also matched native/Python full tables on 250,000 real rows: 793 species, 36,663 hotspots, 133,430 effort rows and 402,689 sighting rows.
 
-## Automated checks
+## Automated tests
 
-All 14 tests passed with the compiled native helper selected through `BIRDSPOTTER_NATIVE`:
+All **24 tests passed**, including the four optional native tests with the newly compiled helper selected through `BIRDSPOTTER_NATIVE`. Without that variable, twenty standard-library tests run and four native tests skip.
 
-- Complete-checklist denominators, shared-group union and cross-batch deduplication.
-- Canonical dates across both one batch and multiple batches.
-- Month/state filters, evidence thresholds, scope filtering and sample labels.
-- Malformed input, truncated gzip and output overwrite protection.
-- Deterministic Top-K ties, empty inputs, K exceeding candidate count, random cases, reversed input order, and database-filtered heap/sort equivalence.
-- HTTP request parsing and success/error handler responses without a listening socket.
-- Native/Python exact equivalence including quoted/Unicode names, native gzip corruption rejection, and sample cutoff on an incomplete row.
+Coverage includes:
 
-## Real national queries and performance
+- Complete-checklist denominators and shared-group union across batches.
+- Date conflicts within/across batches, malformed/truncated gzip, scope checks, sample labels and overwrite protection.
+- State/month filters, thresholds, aliases and duplicate targets.
+- Exact heap/sort equality, deterministic ties, empty inputs, large K and randomized input orders.
+- Multi-target coverage ranking and all-target filtering; per-target frequencies remain bounded.
+- Hand-calculated graph/cosine scores, exclusion of seen birds, disjoint vectors, scan/index equality and real work counters.
+- Explicit exclusion of 2025-only birds and cross-year conflicting groups from training.
+- Hand-calculated evaluation metrics.
+- Real HTTP parsing and all feature, static-file, options/info and comparison routes, including error statuses and missing knowledge indexes.
 
-Bald Eagle and American Robin queries for Michigan in May produced identical ordered results under heap and full sort. Example outputs are in `reports/national_recommendations.json`.
+JavaScript passed `node --check web/ui.js`. The offline synthetic demo builds using only Python and keeps synthetic metadata visible.
 
-`results_national/` contains the national-index benchmark, raw repeated timings and separate Python allocation peaks. `results/` contains the earlier partial-sample benchmark. Synthetic scaling rows are explicitly labelled and are not observation data. These experiments validate efficiency and result equality, not recommendation quality.
+## Full-data performance
 
-## Practical limits
+`results_complete/` contains five-repetition current-code experiments for a nationwide single-target query, multi-target Michigan query, three graph inputs and three profile inputs. Every paired algorithm produced identical ordered result dictionaries. Extra Python memory is measured separately from timing; shared indexes, OS RSS and native SQLite memory are excluded. This is not a claim that an index always beats its baseline: multi-target SQL dominates its nearly equal runtimes, and inverted accumulation uses extra memory.
 
-The runtime disallowed binding a local listening socket. Real HTTP parsing/routes were tested with in-memory connections; browser layout and live server launch were not visually verified here. The user can run `python3 app.py` after extraction. No deployed website or GitHub upload is claimed.
+## Held-out quality
 
-The filtered source excludes empty and fully filtered-out checklists, so derived frequency denominators can be low. Uncorrected effort, observer effects, and seasonal/year variation limit interpretation. Only the first of the three planned recommendation functions is implemented.
+Only 2023–2024 edges/profiles train the temporal experiment. A stable hash selected 6,717 eligible 2025 checklist groups; seed 507 selected 1,500 cases. Observed species are a shuffled subset of each checklist; remaining eligible species are hidden. All 1,500 sampled cases had enough warm-start species. No cold-start species occurrences were removed in this particular sample, but the protocol excludes species with fewer than five training records.
+
+Graph Recall@10 is 0.322943, versus 0.236339 for popularity and 0.010384 for random. Graph Precision@10 is 0.331467. Distribution-neighbor stability averages 0.691667 overlap@10 across sixty species, versus 0.011667 random overlap. See `evaluation/` for full protocol and raw report.
+
+These are offline diagnostics, not evidence of real user satisfaction, biological similarity, or future trip success. Future hotspot prediction was not evaluated.
+
+## Browser acceptance limit
+
+The execution environment denied binding local listening sockets. Its browser URL policy separately rejected the local `file://` preview, allowing only HTTP/HTTPS. No workaround was attempted. HTTP parsing/routes were tested with in-memory connections, and HTML/JavaScript/static resources were checked, but a live browser/server visual acceptance test was **not** completed here. The user can run the provided app in their own Terminal. No public hosted deployment or recorded demonstration video is claimed; `DEMO_SCRIPT.md` provides the walkthrough.
+
+## Data interpretation limits
+
+The reduced input cannot recheck approval/category/country/locality-type fields removed upstream. It lacks empty and fully filtered-out checklists. Observer skill, observation duration, travel distance, weather, access changes and within-state geographic detail are not controlled. The co-occurrence graph uses global relationships; state/month filters only restrict candidates. Similarity means state/month distribution shape, not taxonomy or appearance.

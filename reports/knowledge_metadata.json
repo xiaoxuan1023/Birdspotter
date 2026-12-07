@@ -1,0 +1,50 @@
+{
+  "status": "ready",
+  "schema_kind": "bird_knowledge",
+  "schema_version": 1,
+  "sample": false,
+  "source": "us_birds_2023_2025.tsv.gz",
+  "source_bytes": 9271129175,
+  "gzip_verified": true,
+  "stats": {
+    "rows_read": 248722570,
+    "complete_rows": 237872292,
+    "incomplete_rows": 10850278,
+    "out_of_scope": 0,
+    "species": 1037,
+    "hotspots": 144715,
+    "unique_complete_checklists": 10407182,
+    "unique_detections": 183996881,
+    "date_conflict_groups": 486,
+    "temporal_boundary_conflicts": 4,
+    "train_checklists": 6763465,
+    "test_checklists": 3643713,
+    "graph_edges": 215321,
+    "profile_dimensions": 612,
+    "evaluation_cases": 6717
+  },
+  "splits": {
+    "full": "2023–2025",
+    "train": "2023–2024",
+    "test": "2025"
+  },
+  "temporal_rule": "Groups crossing the 2024/2025 boundary are excluded from train and test, retained in full.",
+  "date_conflict_policy": "Earliest observed date per hotspot/checklist group.",
+  "sampling": "2025 groups with >=4 species and stable hash modulo 512 equal to zero; capped at 10000.",
+  "graph_weight": "Jaccard = shared/(marginal_a+marginal_b-shared)",
+  "profile": "State × month encounter frequency, L2 normalized for cosine similarity.",
+  "native_elapsed_seconds": 249,
+  "elapsed_seconds": 255,
+  "validation": {
+    "invalid_edges": 0,
+    "invalid_profiles": 0,
+    "invalid_norms": 0,
+    "marginal_profile_mismatch": 0,
+    "full_effort_mismatch": 0,
+    "train_effort_mismatch": 0,
+    "test_effort_mismatch": 0,
+    "detection_total_mismatch": 0,
+    "sqlite_quick_check": "ok",
+    "national_counts_match": true
+  }
+}
