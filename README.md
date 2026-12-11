@@ -2,7 +2,7 @@
 
 SI 507 Capstone — three nationwide birdwatching recommendation tools using approved, species-level U.S. public-hotspot eBird records from 2023–2025.
 
-**[中文使用与原理说明](HOW_IT_WORKS.zh-CN.md)** · [Current algorithm experiments](results_complete/ALGORITHM_COMPARISON.md) · [Held-out 2025 evaluation](evaluation/TEMPORAL_EVALUATION.md)
+**[中文使用与原理说明](HOW_IT_WORKS.zh-CN.md)** · [Project contract](SPEC.md) · [Current algorithm experiments](results_complete/ALGORITHM_COMPARISON.md) · [Held-out 2025 evaluation](evaluation/TEMPORAL_EVALUATION.md)
 
 ## What works
 
@@ -12,37 +12,34 @@ SI 507 Capstone — three nationwide birdwatching recommendation tools using app
 | 2. Find new birds | Previously seen species; optional state/month | Unseen birds with co-occurrence explanations | All-candidate scan vs adjacency accumulation |
 | 3. Find distribution neighbors | One target species | Birds with similar state/month observation profiles | All-bird cosine scan vs exact inverted index |
 
-All three are available in the local web app and CLI. New/similar-bird cards link back to hotspot recommendations. These are historical-data recommendations, not forecasts of trip success.
+All three are available in Streamlit, the CLI, and the original local web app. The scores summarize historical reporting patterns.
 
-## Quick start: offline synthetic demo
+## Quick start and dataset setup
 
-Python 3.9+ and its standard library are sufficient. No API key, network, compiler or downloaded observations are needed for this demo.
+Run these commands from the repository root with Python 3.11 or newer. The [real dataset setup](#rebuild-from-authorized-source-data) produces the nationwide eBird pair. For a quick smoke test, generate explicitly labeled fictional checklists and hotspots using `demo.py`.
 
 ```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
 python3 demo.py
-python3 app.py --db data/demo.sqlite --knowledge-db data/demo_knowledge.sqlite
+pytest -q
+streamlit run streamlit_app.py --server.address 127.0.0.1
 ```
 
-Open http://127.0.0.1:8501 . The page explicitly labels these data as synthetic; the fictional hotspots do not link to real eBird locations. The demo builder refuses to overwrite existing demo files. Use `--directory` with a new directory to create another copy.
+Open `http://127.0.0.1:8501`. In the synthetic demo, try **Find hotspots** with Bald Eagle, `US-MI`, and June. In **Discover new birds**, try American Robin and Northern Cardinal. In **Compare distributions**, choose Bald Eagle. The app selects the first complete pair in this order: nationwide, real review subset when available, synthetic demo.
 
-## Run the nationwide version
-
-Place the two separately packaged databases under `data/`:
-
-- `us_birds.sqlite`: approximately 1.3 GiB, indexed hotspot frequencies.
-- `knowledge.sqlite`: approximately 43 MiB, full/train/test co-occurrence and distribution indexes plus held-out checklist cases.
+If you already have a paired BirdSpotter data package, use explicit paths to select it:
 
 ```sh
-python3 app.py
+streamlit run streamlit_app.py --server.address 127.0.0.1 -- --sites /path/to/hotspots.sqlite --knowledge /path/to/knowledge.sqlite
 ```
 
-Or supply their locations explicitly:
+The original local web app and the CLI use only Python's standard library. To open the original app with the synthetic fixture, run `python3 app.py --db data/demo.sqlite --knowledge-db data/demo_knowledge.sqlite`.
 
-```sh
-python3 app.py --db /path/to/us_birds.sqlite --knowledge-db /path/to/knowledge.sqlite
-```
+### Nationwide version
 
-The server binds only to loopback. Database binaries and observation files are excluded from Git. The separate data archive extracts to `data/` and includes a checksum manifest; code and documentation are maintained here. The repository remains runnable using its synthetic demo.
+Follow the [national rebuild instructions](#rebuild-from-authorized-source-data) or place an existing matching nationwide pair under `data/`. The paths are `data/us_birds.sqlite` (about 1.3 GiB) and `data/knowledge.sqlite` (about 43 MiB). The latter contains full, training and test model indexes and held-out cases. Run `streamlit run streamlit_app.py --server.address 127.0.0.1` or `python3 app.py`. Custom Streamlit data paths use `-- --sites /path/to/us_birds.sqlite --knowledge /path/to/knowledge.sqlite`.
 
 ## Command-line examples
 
@@ -133,40 +130,46 @@ See `evaluation/TEMPORAL_EVALUATION.md` and its JSON for protocol, metrics, exam
 
 ## Rebuild from authorized source data
 
-Preprocessing retains the original streaming approach:
+Request access to the United States EBD archive from [eBird's data page](https://ebird.org/data/download). Once approved, copy your HTTPS download link and paste it when the script prompts. The URL stays out of command history and the process arguments. The script can resume an interrupted `.partial` download from the same archive. If you already downloaded the archive through eBird, use its local path in the next step.
+
+```sh
+bash fetch_ebd.sh data/ebd_US_relOct-2026.tar
+```
+
+The published national analyses used the October 2026 release. Set the path and `.txt.gz` member name to match the archive you obtained. For the original release, use the names below. Allow at least 20 GiB free for the builders in addition to the stored archive and reduced file. The build commands use Bash or Zsh.
 
 ```sh
 mkdir -p data
+birdspotter_archive=data/ebd_US_relOct-2026.tar
+birdspotter_member=ebd_US_relOct-2026.txt.gz
 set -o pipefail
-tar -xOf /path/to/ebd_US_relOct-2026.tar ebd_US_relOct-2026.txt.gz | gzip -dc | LC_ALL=C awk -f filter_birds.awk | gzip -1 -c > data/us_birds_2023_2025.tsv.gz.partial
+(
+  tar -xOf "$birdspotter_archive" "$birdspotter_member" | gzip -dc | LC_ALL=C awk -f filter_birds.awk | gzip -1 -c > data/us_birds_2023_2025.tsv.gz.partial
+) && gzip -t data/us_birds_2023_2025.tsv.gz.partial && mv data/us_birds_2023_2025.tsv.gz.partial data/us_birds_2023_2025.tsv.gz
 ```
 
-Only rename the partial output after a successful pipeline and integrity check. Obtain authorized data access from eBird; observation files are not redistributed in Git.
-
-The fast builders require a C++17 compiler, SQLite and zlib development libraries. App/query/demo code requires only Python's standard library.
+The native builders require a C++17 compiler and SQLite and zlib development libraries. On macOS, install Xcode Command Line Tools if `c++` is missing. On Debian or Ubuntu, install `g++`, `libsqlite3-dev`, and `zlib1g-dev`.
 
 ```sh
-python3 -u build_fast.py --input data/us_birds_2023_2025.tsv.gz --db data/us_birds.sqlite
-python3 -u build_knowledge.py --input data/us_birds_2023_2025.tsv.gz --db data/knowledge.sqlite --national-db data/us_birds.sqlite
+c++ -std=c++17 -O3 aggregate_native.cpp -lsqlite3 -lz -o data/birdspotter-native
+python3 -u build_fast.py --input data/us_birds_2023_2025.tsv.gz --db data/us_birds.sqlite --binary data/birdspotter-native
+python3 -u build_knowledge.py --input data/us_birds_2023_2025.tsv.gz --db data/knowledge.sqlite --national-db data/us_birds.sqlite --binary data/birdspotter-native
 ```
 
-On macOS, prepend `caffeinate -i` to keep the machine awake. Both builders hash-partition observations on disk, sort/deduplicate each partition, validate before publication, and refuse to overwrite existing files. They require at least 20 GiB free disk; each partition has a 512 MiB guard. The hotspot builder bounds aggregate dictionaries at fifty million keys. Knowledge mode bounds its species matrix at five thousand species. These are algorithm guards, not OS RSS limits. Interrupted builds do not publish ready outputs and cannot resume.
-
-`birdspotter.py build` remains a slower standard-library SQLite alternative for hotspots. `reference_knowledge.py` is an independent small-input reference capped at 10,000 rows, used by tests and the offline demo; it must not be used for national data.
+Both builders partition observations on disk, sort and deduplicate each partition, validate before publication, and refuse to overwrite existing files. Each partition has a 512 MiB guard. The hotspot builder bounds aggregate dictionaries at fifty million keys. Knowledge mode bounds its species matrix at five thousand species. Interrupted builds leave staging files that can be inspected. `birdspotter.py build` is a slower standard-library alternative for the hotspot database. `reference_knowledge.py` is an independent small-input reference capped at 10,000 rows.
 
 ## Validation
 
 ```sh
-python3 -m unittest discover -s tests -v
+pytest -q
+pytest tests/test_birdspotter.py -k top_k_ties_and_generator -v
 ```
 
-Twenty tests run without a compiler; four native tests are skipped unless selected:
+The first command checks ingestion, domain behavior, all three recommendation modes, stable sorting, and all three Streamlit queries with the synthetic fixture. The second runs the test specified by the [falsification line](SPEC.md#4-falsification-line). The four native tests opt in with a freshly compiled helper:
 
 ```sh
 c++ -std=c++17 -O3 aggregate_native.cpp -lsqlite3 -lz -o /tmp/birdspotter-native
-BIRDSPOTTER_NATIVE=/tmp/birdspotter-native python3 -m unittest discover -s tests -v
+BIRDSPOTTER_NATIVE=/tmp/birdspotter-native pytest -q
 ```
 
-All twenty-four passed locally. Tests include hand-calculated graph/cosine results, independent native/reference equivalence, shared-group deduplication, temporal leakage boundaries, multi-target coverage, filters, aliases, algorithm equality, metrics, and every HTTP API route. JavaScript passed syntax checking.
-
-The execution environment restricts local listening sockets. Live browser/server launch could not be accepted here; the browser also rejected `file://` previews under its HTTP/HTTPS-only policy. Real HTTP parsing and routes were exercised through in-memory connections. No public hosted website is claimed. See `VALIDATION.md` and `DEMO_SCRIPT.md`.
+The headless Streamlit test submits a real query in each mode. [Build validation](VALIDATION.md) · [Final video walkthrough](DEMO_SCRIPT.md)

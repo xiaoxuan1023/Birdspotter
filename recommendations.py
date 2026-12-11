@@ -11,7 +11,15 @@ from birdspotter import connect_read, metadata
 
 
 class BirdKnowledge:
-    """One immutable snapshot; both algorithms share exactly the same inputs."""
+    """Read-only model for one historical, training or test split.
+
+    Species IDs identify the same bird across tables. Each graph edge appears
+    in both adjacency lists with the same shared-group count and Jaccard weight.
+    Its count is positive and cannot exceed either endpoint's detection count.
+    Each nonempty profile has unit L2 norm and uses bins in the same split.
+    The inverted index contains exactly the nonzero entries of those profiles.
+    Query methods leave this shared snapshot untouched.
+    """
     def __init__(self,db,split='full'):
         if split not in ['full','train','test']:raise ValueError('Invalid model split')
         self.db,self.split=str(db),split

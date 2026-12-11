@@ -55,3 +55,11 @@ The execution environment denied binding local listening sockets. Its browser UR
 ## Data interpretation limits
 
 The reduced input cannot recheck approval/category/country/locality-type fields removed upstream. It lacks empty and fully filtered-out checklists. Observer skill, observation duration, travel distance, weather, access changes and within-state geographic detail are not controlled. The co-occurrence graph uses global relationships; state/month filters only restrict candidates. Similarity means state/month distribution shape, not taxonomy or appearance.
+
+## Final submission checks
+
+A local review archive holds real aggregate eBird data and the original data-access terms. In a fresh directory, extraction and the real-data test verified a Michigan-in-May ranking (Erie Marsh, 231/264 complete groups), a Blue Jay discovery result, and a Mallard distribution neighbor. The review database omits individual observation and checklist rows. Nationwide scale and temporal results above use the full builds.
+
+The final suite uses pytest fixtures and assertions. Its contract test checks the exact ordered Top-K results, including a tie at the selection boundary. In a disposable copy I reversed the hotspot-ID tie-break rule. The same test then rejected `L4, L2` at K = 2, where the expected result was `L4, L1`. Both selectors would otherwise agree on the same wrong order.
+
+The Streamlit integration test submits all three queries with the offline demo without a browser. The original HTTP server's local socket restriction described above refers to the earlier app. The GitHub verification workflow installs the declared dependencies, compiles the native helper, runs pytest and checks that the Streamlit server responds.

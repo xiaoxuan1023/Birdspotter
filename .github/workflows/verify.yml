@@ -1,0 +1,31 @@
+name: Verify BirdSpotter
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install dependencies and build the native helper
+        run: |
+          python -m pip install -r requirements.txt
+          c++ -std=c++17 -O3 aggregate_native.cpp -lsqlite3 -lz -o /tmp/birdspotter-native
+      - name: Run the suite and check Streamlit startup
+        env:
+          BIRDSPOTTER_NATIVE: /tmp/birdspotter-native
+        run: |
+          python3 demo.py
+          python -c 'from streamlit.testing.v1 import AppTest'
+          pytest -q
+          streamlit run streamlit_app.py --server.address 127.0.0.1 --server.headless true --browser.gatherUsageStats false > /tmp/birdspotter-streamlit.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          curl --fail --silent --show-error --retry 8 --retry-connrefused http://127.0.0.1:8501/_stcore/health || { cat /tmp/birdspotter-streamlit.log; exit 1; }

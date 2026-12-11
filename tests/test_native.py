@@ -4,23 +4,19 @@ import csv
 import gzip
 import io
 import os
-from pathlib import Path
 import sqlite3
 import subprocess
-import tempfile
-import unittest
+import pytest
 from birdspotter import REQUIRED, build
 from build_fast import build_fast
 
 
-@unittest.skipUnless(os.environ.get('BIRDSPOTTER_NATIVE'),'Optional native helper not selected')
-class NativeTests(unittest.TestCase):
-    def setUp(self):
-        self.temp=tempfile.TemporaryDirectory();self.root=Path(self.temp.name)
-        self.source=self.root/'input.tsv.gz'
-
-    def tearDown(self):
-        self.temp.cleanup()
+@pytest.mark.skipif(not os.environ.get('BIRDSPOTTER_NATIVE'), reason='Optional native helper not selected')
+class TestNative:
+    @pytest.fixture(autouse=True)
+    def paths(self, tmp_path):
+        self.root = tmp_path
+        self.source = tmp_path / 'input.tsv.gz'
 
     def rows(self):
         def row(bird,event,group,date,count='X',complete='1'):
@@ -40,26 +36,28 @@ class NativeTests(unittest.TestCase):
         with contextlib.redirect_stdout(io.StringIO()):
             ma=build_fast(self.source,a,binary=os.environ['BIRDSPOTTER_NATIVE'])
             mb=build(self.source,b,batch_size=1)
-        self.assertEqual(ma['stats'],mb['stats']);self.assertTrue(ma['gzip_verified'])
+        assert ma['stats'] == mb['stats']
+        assert ma['gzip_verified']
         ca,cb=sqlite3.connect(a),sqlite3.connect(b)
         try:
             for t in ['birds','hotspots','effort','sightings']:
                 cols=len(ca.execute('pragma table_info('+t+')').fetchall())
                 sql='SELECT * FROM '+t+' ORDER BY '+','.join(str(i+1) for i in range(cols))
-                self.assertEqual(ca.execute(sql).fetchall(),cb.execute(sql).fetchall())
+                assert ca.execute(sql).fetchall() == cb.execute(sql).fetchall()
         finally:ca.close();cb.close()
 
     def test_native_corrupt_gzip_no_publication(self):
         self.write(self.rows());self.source.write_bytes(self.source.read_bytes()[:-5])
         output=self.root/'bad.sqlite'
-        with self.assertRaises(subprocess.CalledProcessError):
+        with pytest.raises(subprocess.CalledProcessError):
             build_fast(self.source,output,binary=os.environ['BIRDSPOTTER_NATIVE'])
-        self.assertFalse(output.exists())
+        assert not output.exists()
 
     def test_native_sample_cutoff_on_incomplete_row(self):
         self.write(self.rows());output=self.root/'sample.sqlite'
         with contextlib.redirect_stdout(io.StringIO()):
             meta=build_fast(self.source,output,limit=5,binary=os.environ['BIRDSPOTTER_NATIVE'])
-        self.assertEqual(meta['stats']['rows_read'],5)
-        self.assertEqual(meta['stats']['incomplete_rows'],1)
-        self.assertTrue(meta['sample']);self.assertFalse(meta['gzip_verified'])
+        assert meta['stats']['rows_read'] == 5
+        assert meta['stats']['incomplete_rows'] == 1
+        assert meta['sample']
+        assert not meta['gzip_verified']
