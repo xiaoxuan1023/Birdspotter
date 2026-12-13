@@ -1,15 +1,15 @@
 const $ = id => document.getElementById(id);
 const modes = {
   hotspots: {
-    title: 'Birds to find', action: 'Find hotspots', example: ['Bald Eagle'],
+    title: 'Birds to find', action: 'Find hotspots',
     algorithms: {heap: 'Heap', sort: 'Full sort'}
   },
   new: {
-    title: 'Birds you’ve seen', action: 'Discover birds', example: ['American Robin', 'Northern Cardinal'],
+    title: 'Birds you’ve seen', action: 'Discover birds',
     algorithms: {adjacency: 'Adjacency list', scan: 'Full scan'}
   },
   similar: {
-    title: 'Compare one bird by state and month', action: 'Compare distributions', example: ['Bald Eagle'],
+    title: 'Compare one bird by state and month', action: 'Compare distributions',
     algorithms: {inverted: 'Inverted index', scan: 'Full scan'}
   }
 };
@@ -99,17 +99,9 @@ function setMode(next) {
 }
 document.querySelectorAll('[data-mode]').forEach(tab => tab.onclick = () => setMode(tab.dataset.mode));
 months.slice(1).forEach((month, i) => $('month').add(new Option(month, i + 1)));
-const statesReady = api('/api/options').then(data => {
+api('/api/options').then(data => {
   for (const state of data.states) $('state').add(new Option(state.replace(/^US-/, ''), state));
 }).catch(error => status(error.message, true));
-$('example').onclick = async () => {
-  await statesReady;
-  selections[mode] = modes[mode].example.map(common => ({common}));
-  const michigan = mode === 'hotspots' && Array.from($('state').options).some(o => o.value === 'US-MI');
-  $('state').value = michigan ? 'US-MI' : '';
-  $('month').value = michigan ? '5' : '0';
-  renderBirds();
-};
 const lookup = query => api('/api/search?q=' + encodeURIComponent(query));
 $('query').oninput = () => {
   closeSearch();
@@ -236,8 +228,3 @@ $('recommend').oninput = event => { if (event.target !== $('query')) resetResult
 $('recommend').onsubmit = event => { event.preventDefault(); run(); };
 $('compare').onclick = () => run(true);
 setMode('hotspots');
-api('/api/info').then(data => {
-  const label = data.synthetic ? 'Synthetic demo' : data.sample ? 'eBird sample' : 'eBird';
-  $('scope').textContent = label + ' · ' + data.stats.species.toLocaleString('en-US') +
-    ' species · ' + data.stats.hotspots.toLocaleString('en-US') + ' hotspots';
-}).catch(error => status(error.message, true));

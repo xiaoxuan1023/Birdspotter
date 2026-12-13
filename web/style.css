@@ -1,4 +1,4 @@
-:root {font:16px/1.45 system-ui,sans-serif;color:#182f2a;background:#f6f8f6;--green:#10634f;--line:#dae3dd;--muted:#536a63}
+:root {font:16px/1.45 system-ui,sans-serif;color:#222;background:#fff;--ink:#191919;--line:#dedede;--muted:#606060}
 * {box-sizing:border-box}
 [hidden],:is(#selected,#message):empty {display:none}
 main {width:min(900px,94%);margin:4vh auto 10vh}
@@ -6,47 +6,49 @@ header,nav,.heading,.fields,#selected,.card {display:flex;align-items:center;gap
 header,.heading {justify-content:space-between}
 header {flex-wrap:wrap}
 h1 {font-size:30px;letter-spacing:-1.3px;margin:0}
-#scope,summary,.caption,.scientific,#message,.rank {font-size:14px;color:var(--muted)}
-button,select,input {font:inherit;color:inherit;background:white;border:1px solid #bdcec6;padding:10px 13px;border-radius:8px}
+summary,.caption,.scientific,#message,.rank {font-size:14px;color:var(--muted)}
+button,select,input {font:inherit;color:inherit;background:white;border:1px solid #ccc;padding:10px 13px;border-radius:5px}
 button,summary,select {cursor:pointer}
-button:hover {background:#edf5f1}
-:focus-visible {outline:3px solid #6eb89f;outline-offset:2px}
+button:hover {background:#e4e4e4}
+:focus-visible {outline:3px solid #666;outline-offset:2px}
 button:disabled {opacity:.6;cursor:wait}
 nav {border-bottom:1px solid var(--line);margin:20px 0;gap:24px}
 nav button,.link,.chip button {border:none;background:transparent;padding:10px 0;font-weight:600;font-size:15px;color:var(--muted)}
 nav button {border-radius:0;border-bottom:3px solid transparent}
-nav .active {border-color:var(--green);color:var(--green)}
-section,#results:not(:empty),#comparison {background:white;border:1px solid var(--line);border-radius:14px}
-section {padding:18px 24px}
+nav .active {border-color:var(--ink);color:var(--ink)}
+#comparison {background:white;border:1px solid var(--line);border-radius:6px}
+section {padding:4px 0 12px}
 #title {font-size:19px;font-weight:650}
-.link,a {color:var(--green);font-size:14px}
+.link,a {color:var(--ink);font-size:14px}
 .search {position:relative}
-#matches {position:absolute;z-index:1;top:100%;width:100%;max-height:245px;overflow:auto;background:white;border:1px solid var(--line);box-shadow:0 8px 24px #17392f14;border-radius:8px}
+#matches {position:absolute;z-index:1;top:100%;width:100%;max-height:245px;overflow:auto;background:white;border:1px solid var(--line);box-shadow:0 8px 24px #00000012;border-radius:5px}
 #matches button {width:100%;text-align:left;border:none}
 .fields {align-items:end;flex-wrap:wrap;margin-top:16px}
 .fields label {flex:1 1 125px;font-size:14px;font-weight:550}
 input:not([type=checkbox]),select {width:100%;font-size:16px;font-weight:400;margin-top:4px;height:46px}
-#run {background:var(--green);color:white;font-weight:600;border:none;min-height:46px;padding-inline:24px}
-#run:hover {background:#084a3a}
+#run {font-weight:600;min-height:46px;padding-inline:24px}
+#run,#compare,.link {background:#f2f2f2;border:1px solid #ccc;color:#222}
+#run:hover,#compare:hover,.link:hover {background:#e3e3e3}
+.link {padding:7px 12px;border-radius:5px}
 #selected {flex-wrap:wrap;gap:6px;margin-top:10px}
-.chip {background:#e6f3ed;color:#124e3e;padding:4px 6px 4px 12px;border-radius:20px;font-size:14px}
+.chip {background:#f1f1f1;color:#222;padding:4px 6px 4px 12px;border-radius:20px;font-size:14px}
 .chip button {padding:0 7px;color:inherit;font-size:18px}
 details {margin-top:18px}
 #all-label {display:block;margin-top:16px;font-size:14px}
-#message.error {color:#a43722}
+#message.error {color:#333}
 #comparison {padding:14px;margin-top:14px}
-#results {margin-top:18px}
-.card {padding:18px 22px;gap:18px}
+#results:not(:empty) {margin-top:18px;border-top:1px solid var(--line)}
+.card {padding:18px 0;gap:18px}
 .card+.card {border-top:1px solid var(--line)}
 .info {flex:1;min-width:0;overflow-wrap:anywhere}
 h3 {margin:0;font-size:17px}
-.metric {font-size:21px;color:var(--green);font-weight:650;text-align:right}
+.metric {font-size:21px;color:var(--ink);font-weight:650;text-align:right}
 .metric small {display:block;font-size:13px;font-weight:450;color:var(--muted)}
 .caption {margin-top:4px}
 .scientific {font-style:italic}
 @media(max-width:640px){
   nav {gap:10px;justify-content:space-between} nav button {font-size:13px}
-  section,.card {padding:14px} .card {flex-wrap:wrap;gap:9px}
+  .card {padding:14px 0} .card {flex-wrap:wrap;gap:9px}
   .info {flex-basis:65%} .rank {display:none} #run {flex:1 1 100%}
   .metric {font-size:18px} .heading {gap:6px} #title {font-size:16px}
 }
