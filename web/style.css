@@ -1,1 +1,52 @@
-:root{--ink:#233e32;--muted:#66766c;--green:#285e47;--paper:#f4f6ef;--line:#dce3d8}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,-apple-system,sans-serif}main{max-width:1120px;margin:auto;padding:50px 24px}header{margin-bottom:28px}.eyebrow{font-size:12px;letter-spacing:.12em;color:var(--muted)}h1{font-size:44px;letter-spacing:-.035em;line-height:1.2;margin:18px 0}h1 span{display:block;font-size:20px;font-weight:400;letter-spacing:0;margin-top:14px}h2{font-size:22px;margin:0 0 10px}p{margin:10px 0}.subtle{color:var(--muted)}nav{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}.tab{background:transparent;color:var(--muted);border-color:transparent}.tab.active{background:var(--ink);color:white}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:28px;margin:20px 0}button,input,select{font:inherit;border:1px solid var(--line);border-radius:8px;padding:10px 13px}input,select{background:white;color:var(--ink);min-width:0;max-width:100%}input:focus,select:focus,button:focus-visible{outline:2px solid #87b39a;outline-offset:2px}button{background:var(--green);color:white;cursor:pointer;line-height:1.6}button:disabled{opacity:.5;cursor:wait}.secondary{background:#eef3ec;color:var(--ink)}.text-button{background:none;color:var(--muted);border:none}label{display:grid;gap:6px;font-size:14px}.search{max-width:620px}.row{display:flex;gap:10px;align-items:center}.row input{flex:1}.search-results{margin-top:14px;flex-wrap:wrap}.search-results select{flex:1;max-width:620px}.chips{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0;min-height:34px}.chip{display:flex;align-items:center;background:#eaf1e6;border-radius:24px;padding:5px 7px 5px 14px;font-size:14px;gap:8px}.chip button{background:none;border:0;color:var(--ink);padding:0 7px;font-size:20px}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:14px}.fields input{width:100%}.checkbox{display:flex;align-items:center;gap:8px;margin:18px 0}.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:22px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px}.card{background:white;border:1px solid var(--line);padding:24px;border-radius:16px}.card h3{font-size:21px;margin:8px 0}.card .scientific{font-style:italic;font-size:13px;color:var(--muted)}.metric{font-size:30px;font-weight:650;letter-spacing:-.04em;margin-top:18px}.caption{font-size:13px;color:var(--muted)}.evidence{border-top:1px solid var(--line);margin-top:16px;padding-top:12px;font-size:14px}.evidence p{margin:6px 0}.card button{margin-top:14px}.card a{color:var(--green);display:inline-block;margin-top:12px}.comparison,.warning{background:#fff1ca;color:#5f4a18;border:1px solid #ecdba7;border-radius:10px;padding:15px 18px}.comparison{margin-bottom:18px}.error{color:#a3392f}details{border-top:1px solid var(--line);padding-top:14px;margin-top:16px}summary{cursor:pointer;font-weight:600}table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px}td,th{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}footer{color:var(--muted);font-size:13px;padding:10px 2px}[hidden]{display:none!important}@media(max-width:600px){main{padding:28px 16px}h1{font-size:36px}.panel{padding:20px}.tab{font-size:14px;padding:10px}.row{flex-wrap:wrap}.row input{min-width:160px}.cards{grid-template-columns:1fr}td,th{padding:7px}}
+:root {font:16px/1.45 system-ui,sans-serif;color:#182f2a;background:#f6f8f6;--green:#10634f;--line:#dae3dd;--muted:#536a63}
+* {box-sizing:border-box}
+[hidden],:is(#selected,#message):empty {display:none}
+main {width:min(900px,94%);margin:4vh auto 10vh}
+header,nav,.heading,.fields,#selected,.card {display:flex;align-items:center;gap:12px}
+header,.heading {justify-content:space-between}
+header {flex-wrap:wrap}
+h1 {font-size:30px;letter-spacing:-1.3px;margin:0}
+#scope,summary,.caption,.scientific,#message,.rank {font-size:14px;color:var(--muted)}
+button,select,input {font:inherit;color:inherit;background:white;border:1px solid #bdcec6;padding:10px 13px;border-radius:8px}
+button,summary,select {cursor:pointer}
+button:hover {background:#edf5f1}
+:focus-visible {outline:3px solid #6eb89f;outline-offset:2px}
+button:disabled {opacity:.6;cursor:wait}
+nav {border-bottom:1px solid var(--line);margin:20px 0;gap:24px}
+nav button,.link,.chip button {border:none;background:transparent;padding:10px 0;font-weight:600;font-size:15px;color:var(--muted)}
+nav button {border-radius:0;border-bottom:3px solid transparent}
+nav .active {border-color:var(--green);color:var(--green)}
+section,#results:not(:empty),#comparison {background:white;border:1px solid var(--line);border-radius:14px}
+section {padding:18px 24px}
+#title {font-size:19px;font-weight:650}
+.link,a {color:var(--green);font-size:14px}
+.search {position:relative}
+#matches {position:absolute;z-index:1;top:100%;width:100%;max-height:245px;overflow:auto;background:white;border:1px solid var(--line);box-shadow:0 8px 24px #17392f14;border-radius:8px}
+#matches button {width:100%;text-align:left;border:none}
+.fields {align-items:end;flex-wrap:wrap;margin-top:16px}
+.fields label {flex:1 1 125px;font-size:14px;font-weight:550}
+input:not([type=checkbox]),select {width:100%;font-size:16px;font-weight:400;margin-top:4px;height:46px}
+#run {background:var(--green);color:white;font-weight:600;border:none;min-height:46px;padding-inline:24px}
+#run:hover {background:#084a3a}
+#selected {flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip {background:#e6f3ed;color:#124e3e;padding:4px 6px 4px 12px;border-radius:20px;font-size:14px}
+.chip button {padding:0 7px;color:inherit;font-size:18px}
+details {margin-top:18px}
+#all-label {display:block;margin-top:16px;font-size:14px}
+#message.error {color:#a43722}
+#comparison {padding:14px;margin-top:14px}
+#results {margin-top:18px}
+.card {padding:18px 22px;gap:18px}
+.card+.card {border-top:1px solid var(--line)}
+.info {flex:1;min-width:0;overflow-wrap:anywhere}
+h3 {margin:0;font-size:17px}
+.metric {font-size:21px;color:var(--green);font-weight:650;text-align:right}
+.metric small {display:block;font-size:13px;font-weight:450;color:var(--muted)}
+.caption {margin-top:4px}
+.scientific {font-style:italic}
+@media(max-width:640px){
+  nav {gap:10px;justify-content:space-between} nav button {font-size:13px}
+  section,.card {padding:14px} .card {flex-wrap:wrap;gap:9px}
+  .info {flex-basis:65%} .rank {display:none} #run {flex:1 1 100%}
+  .metric {font-size:18px} .heading {gap:6px} #title {font-size:16px}
+}

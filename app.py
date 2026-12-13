@@ -21,14 +21,14 @@ def handler(db,knowledge_db=None):
             def get(key,default=''):return params.get(key,[default])[0]
             def names():
                 values=params.get('bird',[])
-                if not values or len(values)>20:raise ValueError('请选择 1–20 种鸟')
+                if not values or len(values)>20:raise ValueError('Choose 1–20 species.')
                 return values
             def model():
                 if not knowledge_db:raise OSError('Knowledge index unavailable')
                 m=get_knowledge(knowledge_db);site=metadata(db)
                 for key in ['species','unique_complete_checklists','rows_read']:
                     if m.metadata['stats'].get(key)!=site['stats'].get(key):
-                        raise ValueError('热点与鸟类关系索引来自不同数据集，请使用配套的数据文件。')
+                        raise ValueError('Choose matching hotspot and knowledge databases.')
                 return m
             def run(feature,algorithm):
                 birds=names();top=int(get('top','10'))
@@ -39,7 +39,7 @@ def handler(db,knowledge_db=None):
                 if feature=='new':return model().new_birds(birds,get('state'),int(get('month','0')),
                     int(get('minimum','5')),int(get('min_shared','5')),top,algorithm)
                 if feature=='similar':
-                    if len(birds)!=1:raise ValueError('分布相似推荐请选择一只目标鸟')
+                    if len(birds)!=1:raise ValueError('Choose one species to compare distributions.')
                     return model().similar_birds(birds[0],int(get('minimum','5')),top,algorithm)
                 raise ValueError('Unknown feature')
             try:
@@ -71,7 +71,7 @@ def handler(db,knowledge_db=None):
                 else:self.send_json(404,dict(error='Not found'));return
                 self.send_json(200,result)
             except ValueError as exc:self.send_json(400,dict(error=str(exc)))
-            except (OSError,sqlite3.Error):self.send_json(503,dict(error='所需数据索引尚未就绪，请按 README 准备配套数据库。'))
+            except (OSError,sqlite3.Error):self.send_json(503,dict(error='Data unavailable. Check the databases listed in the README.'))
 
         def send_json(self,code,data):
             body=json.dumps(data,ensure_ascii=False).encode()
