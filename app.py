@@ -51,7 +51,15 @@ def handler(db,knowledge_db=None):
                 if url.path=='/api/info':
                     result=metadata(db)
                     result['knowledge']=metadata(knowledge_db) if knowledge_db and Path(knowledge_db).is_file() else None
-                elif url.path=='/api/search':result=search_birds(db,get('q'))
+                elif url.path == '/api/search':
+                    query = get('q').strip()
+                    if query:
+                        result = search_birds(db, query)
+                    else:
+                        with closing(connect_read(db)) as con:
+                            result = [dict(row) for row in con.execute(
+                                'SELECT common, scientific FROM birds ORDER BY common COLLATE NOCASE, scientific'
+                            )]
                 elif url.path=='/api/options':
                     with closing(connect_read(db)) as con:result={'states':[r[0] for r in con.execute('SELECT DISTINCT state FROM hotspots ORDER BY state')]}
                 elif url.path in ['/api/recommend','/api/new','/api/similar']:

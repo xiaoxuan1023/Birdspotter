@@ -49,6 +49,7 @@ function closeSearch() {
   clearTimeout(timer);
   options = [];
   $('matches').hidden = true;
+  $('browse').setAttribute('aria-expanded', 'false');
   $('matches').replaceChildren();
 }
 function renderBirds() {
@@ -103,37 +104,69 @@ api('/api/options').then(data => {
   for (const state of data.states) $('state').add(new Option(state.replace(/^US-/, ''), state));
 }).catch(error => status(error.message, true));
 const lookup = query => api('/api/search?q=' + encodeURIComponent(query));
+async function showBirds(focusFirst = false) {
+  closeSearch();
+  const id = search;
+  const query = $('query').value.trim();
+  try {
+    const birds = await lookup(query);
+    if (id !== search) return;
+    options = birds;
+    const list = document.createDocumentFragment();
+    for (const bird of birds) {
+      const button = element('button', bird.common + ' · ' + bird.scientific);
+      button.type = 'button';
+      button.onclick = () => {
+        try {
+          choose(bird);
+          $('query').focus();
+        } catch (error) { status(error.message, true); }
+      };
+      list.append(button);
+    }
+    $('matches').append(list);
+    $('matches').hidden = !birds.length;
+    $('browse').setAttribute('aria-expanded', String(birds.length > 0));
+    $('matches').scrollTop = 0;
+    if (!birds.length) status('No matching species.');
+    else if (focusFirst) $('matches').firstChild.focus();
+  } catch (error) { if (id === search) status(error.message, true); }
+}
+$('browse').onclick = () => {
+  if (!$('matches').hidden) return closeSearch();
+  $('query').focus();
+  showBirds();
+};
 $('query').oninput = () => {
   closeSearch();
   resetResults();
-  const query = $('query').value.trim();
-  if (!query) return;
-  const id = search;
-  timer = setTimeout(async () => {
-    try {
-      const birds = await lookup(query);
-      if (id !== search) return;
-      options = birds;
-      for (const bird of birds) {
-        const button = element('button', bird.common + ' · ' + bird.scientific);
-        button.type = 'button';
-        button.onclick = () => {
-          try { choose(bird); } catch (error) { status(error.message, true); }
-        };
-        $('matches').append(button);
-      }
-      $('matches').hidden = !birds.length;
-      if (!birds.length) status('No matching species.');
-    } catch (error) { if (id === search) status(error.message, true); }
-  }, 140);
+  if ($('query').value.trim()) timer = setTimeout(showBirds, 140);
 };
 $('query').onkeydown = event => {
-  if (event.key === 'Escape') closeSearch();
-  if (event.key === 'ArrowDown' && options.length) {
+  if (event.key === 'ArrowDown') {
     event.preventDefault();
-    $('matches').firstChild.focus();
+    if (options.length) $('matches').firstChild.focus();
+    else showBirds(true);
   }
 };
+const searchBox = document.querySelector('.search');
+searchBox.addEventListener('keydown', event => {
+  if (event.key === 'Escape') {
+    closeSearch();
+    $('query').focus();
+  } else if ($('matches').contains(event.target)) {
+    if (event.key === 'ArrowDown') {
+      event.preventDefault();
+      event.target.nextElementSibling?.focus();
+    } else if (event.key === 'ArrowUp') {
+      event.preventDefault();
+      (event.target.previousElementSibling || $('query')).focus();
+    }
+  }
+});
+searchBox.addEventListener('focusout', event => {
+  if (event.relatedTarget && !searchBox.contains(event.relatedTarget)) closeSearch();
+});
 document.addEventListener('click', event => {
   if (!event.target.closest('.search')) closeSearch();
 });

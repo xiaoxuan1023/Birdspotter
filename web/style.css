@@ -21,6 +21,11 @@ section {padding:4px 0 12px}
 #title {font-size:19px;font-weight:650}
 .link,a {color:var(--ink);font-size:14px}
 .search {position:relative}
+#query {padding-right:48px}
+#browse {position:absolute;right:1px;top:5px;width:44px;height:44px;border:none;display:grid;place-items:center}
+#browse::after {content:"";width:7px;height:7px;border:solid #333;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
+#browse[aria-expanded=true]::after {transform:translateY(2px) rotate(225deg)}
+#matches button:focus-visible {outline-offset:-3px;background:#eee}
 #matches {position:absolute;z-index:1;top:100%;width:100%;max-height:245px;overflow:auto;background:white;border:1px solid var(--line);box-shadow:0 8px 24px #00000012;border-radius:5px}
 #matches button {width:100%;text-align:left;border:none}
 .fields {align-items:end;flex-wrap:wrap;margin-top:16px}

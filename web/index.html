@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>BirdSpotter</title>
-  <link rel="stylesheet" href="/style.css?v=3">
+  <link rel="stylesheet" href="/style.css?v=4">
 </head>
 <body>
 <main>
@@ -21,6 +21,7 @@
       </div>
       <div class="search">
         <input id="query" autocomplete="off" placeholder="Common or scientific name" aria-controls="matches">
+        <button type="button" id="browse" aria-label="Browse birds" aria-expanded="false" aria-controls="matches"></button>
         <div id="matches" hidden></div>
       </div>
       <div id="selected"></div>
@@ -46,6 +47,6 @@
   <div id="comparison" hidden></div>
   <div id="results"></div>
 </main>
-<script src="/ui.js?v=3"></script>
+<script src="/ui.js?v=4"></script>
 </body>
 </html>
