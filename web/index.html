@@ -26,7 +26,7 @@
       </div>
       <div id="selected"></div>
       <div class="fields">
-        <label class="location-field">State<select id="state"><option value="">All states</option></select></label>
+        <label class="location-field">State<input id="state" list="state-options" placeholder="All states" autocomplete="off"><datalist id="state-options"></datalist></label>
         <label class="location-field">Month<select id="month"><option value="0">All months</option></select></label>
         <label>Results<input id="top" type="number" min="1" max="100" value="10" required></label>
         <button id="run" type="submit">Find hotspots</button>
@@ -49,13 +49,13 @@
     <div class="fields">
       <label>Compare with<select id="partner"></select></label>
       <label>View<select id="view"><option value="month">By month</option><option value="state">By state</option></select></label>
-      <label id="region-label">State<select id="region"></select></label>
+      <label id="region-label">State<input id="region" list="region-options" placeholder="All states" autocomplete="off"><datalist id="region-options"></datalist></label>
     </div>
     <div id="legend"></div>
     <div id="plot" aria-live="polite"></div>
   </section>
   <div id="results"></div>
 </main>
-<script src="/ui.js?v=5"></script>
+<script src="/ui.js?v=6"></script>
 </body>
 </html>

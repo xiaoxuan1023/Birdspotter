@@ -101,8 +101,45 @@ function setMode(next) {
 }
 document.querySelectorAll('[data-mode]').forEach(tab => tab.onclick = () => setMode(tab.dataset.mode));
 months.slice(1).forEach((month, i) => $('month').add(new Option(month, i + 1)));
-api('/api/options').then(data => {
-  for (const state of data.states) $('state').add(new Option(state.replace(/^US-/, ''), state));
+const stateNames = new Map([
+  ['AL', 'Alabama'], ['AK', 'Alaska'], ['AZ', 'Arizona'], ['AR', 'Arkansas'],
+  ['CA', 'California'], ['CO', 'Colorado'], ['CT', 'Connecticut'], ['DE', 'Delaware'],
+  ['DC', 'District of Columbia'], ['FL', 'Florida'], ['GA', 'Georgia'], ['HI', 'Hawaii'],
+  ['ID', 'Idaho'], ['IL', 'Illinois'], ['IN', 'Indiana'], ['IA', 'Iowa'],
+  ['KS', 'Kansas'], ['KY', 'Kentucky'], ['LA', 'Louisiana'], ['ME', 'Maine'],
+  ['MD', 'Maryland'], ['MA', 'Massachusetts'], ['MI', 'Michigan'], ['MN', 'Minnesota'],
+  ['MS', 'Mississippi'], ['MO', 'Missouri'], ['MT', 'Montana'], ['NE', 'Nebraska'],
+  ['NV', 'Nevada'], ['NH', 'New Hampshire'], ['NJ', 'New Jersey'], ['NM', 'New Mexico'],
+  ['NY', 'New York'], ['NC', 'North Carolina'], ['ND', 'North Dakota'], ['OH', 'Ohio'],
+  ['OK', 'Oklahoma'], ['OR', 'Oregon'], ['PA', 'Pennsylvania'], ['RI', 'Rhode Island'],
+  ['SC', 'South Carolina'], ['SD', 'South Dakota'], ['TN', 'Tennessee'], ['TX', 'Texas'],
+  ['UT', 'Utah'], ['VT', 'Vermont'], ['VA', 'Virginia'], ['WA', 'Washington'],
+  ['WV', 'West Virginia'], ['WI', 'Wisconsin'], ['WY', 'Wyoming']
+]);
+function resolveState(value, states) {
+  const query = value.trim().replace(/\s+/g, ' ').toUpperCase();
+  if (!query || query === 'ALL STATES') return '';
+  const code = states.find(state => {
+    const short = state.replace(/^US-/, '');
+    return [state, short, stateNames.get(short)?.toUpperCase()].includes(query);
+  });
+  if (!code) throw Error('Enter a state with data, or leave the field blank.');
+  return code;
+}
+function setStateSuggestions(id, states) {
+  const options = states.map(state => {
+    const code = state.replace(/^US-/, '');
+    const option = document.createElement('option');
+    option.value = stateNames.get(code) || code;
+    option.label = code;
+    return option;
+  });
+  $(id).replaceChildren(...options);
+}
+let queryStates = [];
+const stateOptions = api('/api/options').then(data => {
+  queryStates = data.states;
+  setStateSuggestions('state-options', queryStates);
 }).catch(error => status(error.message, true));
 const lookup = query => api('/api/search?q=' + encodeURIComponent(query));
 async function showBirds(focusFirst = false) {
@@ -194,11 +231,7 @@ async function loadDistribution() {
     const bins = await api('/api/distribution?' + params);
     if (version !== distributionVersion) return;
     distributionBins = bins;
-    const previous = $('region').value;
-    const states = [...new Set(bins.map(bin => bin.state))];
-    $('region').replaceChildren(new Option('All states', ''),
-      ...states.map(state => new Option(state.replace(/^US-/, ''), state)));
-    if (states.includes(previous)) $('region').value = previous;
+    setStateSuggestions('region-options', [...new Set(bins.map(bin => bin.state))]);
     drawDistribution();
   } catch (error) {
     if (version === distributionVersion) {
@@ -299,7 +332,14 @@ function drawDistribution() {
   $('region-label').hidden = !byMonth;
   if (!distributionBins.length) return;
   const names = [selections.similar[0].common, $('partner').selectedOptions[0].text];
-  const rows = reportingRates(distributionBins, byMonth, $('region').value);
+  let region = '';
+  try {
+    if (byMonth) region = resolveState($('region').value, [...new Set(distributionBins.map(bin => bin.state))]);
+  } catch (error) {
+    $('plot').textContent = error.message;
+    return;
+  }
+  const rows = reportingRates(distributionBins, byMonth, region);
   const plot = $('plot');
   plot.replaceChildren();
   const table = ratesTable(rows, names, byMonth);
@@ -316,7 +356,8 @@ function drawDistribution() {
   }
 }
 $('partner').onchange = loadDistribution;
-$('view').onchange = $('region').onchange = drawDistribution;
+$('view').onchange = drawDistribution;
+$('region').oninput = drawDistribution;
 
 function renderRows(rows) {
   clearDistribution();
@@ -324,7 +365,7 @@ function renderRows(rows) {
     const choices = rows.map(row => new Option(row.common, row.scientific));
     $('partner').replaceChildren(...choices);
     $('view').value = 'month';
-    $('region').replaceChildren();
+    $('region').value = '';
     $('distribution').hidden = false;
     loadDistribution();
   }
@@ -386,8 +427,11 @@ async function run(compare = false) {
       id = ++request;
     }
     if (!selections[mode].length) throw Error('Choose a bird first.');
+    if (mode !== 'similar') await stateOptions;
+    if (id !== request) return;
+    const state = mode === 'similar' ? '' : resolveState($('state').value, queryStates);
     const params = new URLSearchParams({
-      state: $('state').value, month: $('month').value, minimum: $('minimum').value,
+      state, month: $('month').value, minimum: $('minimum').value,
       top: $('top').value, min_shared: $('min-shared').value || 5,
       algorithm: $('algorithm').value, require_all: $('require-all').checked ? 1 : 0, feature: mode
     });
