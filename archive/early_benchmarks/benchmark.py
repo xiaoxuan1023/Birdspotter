@@ -117,7 +117,7 @@ def run(db, output, repeats=7):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--db',default='data/demo.sqlite')
-    p.add_argument('--output',default='results');p.add_argument('--repeats',type=int,default=7)
+    p.add_argument('--output',default='data/early_benchmark_results');p.add_argument('--repeats',type=int,default=7)
     args=p.parse_args()
     if args.repeats<1:p.error('repeats must be positive')
     run(args.db,args.output,args.repeats)

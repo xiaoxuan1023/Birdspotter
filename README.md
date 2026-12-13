@@ -130,7 +130,7 @@ All paired experiments returned identical ordered result dictionaries. Current m
 python3 benchmark_all.py --sites-db data/us_birds.sqlite --knowledge-db data/knowledge.sqlite --repeats 5
 ```
 
-Current results are in `results_complete/`; `results/` and `results_national/` retain earlier first-feature experiments for reference.
+Current results are in [`results_complete/`](results_complete/). The [early hotspot benchmarks](archive/early_benchmarks/) retain the earlier results and their benchmark script. To rerun the older benchmark, use `python3 -m archive.early_benchmarks.benchmark --db PATH_TO_HOTSPOT_DB` from the repository root.
 
 ## Recommendation-quality diagnostics
 
