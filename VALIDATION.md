@@ -50,7 +50,7 @@ These are offline diagnostics, not evidence of real user satisfaction, biologica
 
 ## Browser acceptance limit
 
-The execution environment denied binding local listening sockets. Its browser URL policy separately rejected the local `file://` preview, allowing only HTTP/HTTPS. No workaround was attempted. HTTP parsing/routes were tested with in-memory connections, and HTML/JavaScript/static resources were checked, but a live browser/server visual acceptance test was **not** completed here. The user can run the provided app in their own Terminal. No public hosted deployment or recorded demonstration video is claimed; `DEMO_SCRIPT.md` provides the walkthrough.
+The execution environment denied binding local listening sockets. Its browser URL policy separately rejected the local `file://` preview, allowing only HTTP/HTTPS. No workaround was attempted. HTTP parsing/routes were tested with in-memory connections, and HTML/JavaScript/static resources were checked, but a live browser/server visual acceptance test was **not** completed here. The user can run the provided app in their own Terminal. The repository includes a [recording walkthrough](DEMO_SCRIPT.md).
 
 ## Data interpretation limits
 

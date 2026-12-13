@@ -2,7 +2,7 @@
 
 SI 507 Capstone — three nationwide birdwatching recommendation tools using approved, species-level U.S. public-hotspot eBird records from 2023–2025.
 
-**[中文使用与原理说明](HOW_IT_WORKS.zh-CN.md)** · [Project contract](SPEC.md) · [Current algorithm experiments](results_complete/ALGORITHM_COMPARISON.md) · [Held-out 2025 evaluation](evaluation/TEMPORAL_EVALUATION.md)
+[Project contract](SPEC.md) · [Current algorithm experiments](results_complete/ALGORITHM_COMPARISON.md) · [Held-out 2025 evaluation](evaluation/TEMPORAL_EVALUATION.md)
 
 ## What works
 
