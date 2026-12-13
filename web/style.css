@@ -57,3 +57,19 @@ h3 {margin:0;font-size:17px}
   .info {flex-basis:65%} .rank {display:none} #run {flex:1 1 100%}
   .metric {font-size:18px} .heading {gap:6px} #title {font-size:16px}
 }
+#distribution {border-top:1px solid var(--line);margin-top:14px}
+#legend {display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:22px 0 6px;font-size:14px}
+#legend::before {content:"Reporting rate";font-weight:600}
+#legend span::before {content:"";display:inline-block;width:25px;border-top:3px solid #111;vertical-align:middle;margin-right:7px}
+#legend span+span::before {border-top:3px dashed #777}
+.chart-scroll,.state-scroll {overflow:auto}
+.chart-scroll svg {display:block;width:100%;min-width:590px;font-size:14px;fill:#444}
+.state-scroll {max-height:350px}
+.rates {width:100%;border-spacing:0;table-layout:fixed;font-size:14px;text-align:left}
+.rates th,.rates td {padding:7px 8px;border-bottom:1px solid #eee;overflow-wrap:anywhere}
+.rates th:first-child {width:72px}
+.rates thead th {position:sticky;top:0;background:white;z-index:1}
+.rates td {position:relative;text-align:right;font-variant-numeric:tabular-nums}
+.rates td span:last-child {position:relative}
+.rate-bar {position:absolute;left:0;top:20%;height:60%;background:#d8d8d8;border-left:2px solid #111}
+.rates td+td .rate-bar {background:repeating-linear-gradient(135deg,#eee 0 3px,white 3px 5px);border-color:#777}

@@ -60,6 +60,25 @@ def handler(db,knowledge_db=None):
                             result = [dict(row) for row in con.execute(
                                 'SELECT common, scientific FROM birds ORDER BY common COLLATE NOCASE, scientific'
                             )]
+                elif url.path == '/api/distribution':
+                    birds = names()
+                    if len(birds) != 2:
+                        raise ValueError('Select two birds.')
+                    knowledge = model()
+                    first, second = (knowledge.resolve([name])[0] for name in birds)
+                    if first == second:
+                        raise ValueError('Select two different birds.')
+                    # Keep every observed state/month, even if neither species was reported.
+                    with closing(connect_read(knowledge_db)) as con:
+                        result = [dict(row) for row in con.execute("""
+                            SELECT b.state, b.month, b.checklists,
+                                   COALESCE(a.seen, 0) AS first, COALESCE(c.seen, 0) AS second
+                            FROM bins b
+                            LEFT JOIN profiles a ON a.split=b.split AND a.bin=b.id AND a.bird=?
+                            LEFT JOIN profiles c ON c.split=b.split AND c.bin=b.id AND c.bird=?
+                            WHERE b.split='full' AND b.checklists > 0
+                            ORDER BY b.state, b.month
+                        """, (first, second))]
                 elif url.path=='/api/options':
                     with closing(connect_read(db)) as con:result={'states':[r[0] for r in con.execute('SELECT DISTINCT state FROM hotspots ORDER BY state')]}
                 elif url.path in ['/api/recommend','/api/new','/api/similar']:

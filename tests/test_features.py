@@ -127,7 +127,10 @@ class TestFeatures:
                 self.input=io.BytesIO(f'GET {path} HTTP/1.0\r\n\r\n'.encode());self.output=bytearray()
             def makefile(self,*args):return self.input
             def sendall(self,data):self.output.extend(data)
-        cases=[('/api/recommend?bird=A&bird=B&minimum=1',200),
+        cases=[('/api/distribution?bird=A&bird=B',200),
+               ('/api/distribution?bird=A&bird=A',400),
+               ('/api/distribution?bird=A',400),
+               ('/api/recommend?bird=A&bird=B&minimum=1',200),
                ('/api/new?bird=A&bird=B&minimum=1&min_shared=1',200),
                ('/api/similar?bird=A&minimum=1',200),
                ('/api/similar?bird=A&bird=B',400),('/api/new?bird=Missing',400),
@@ -140,6 +143,11 @@ class TestFeatures:
             connection=Connection(path);handler(self.sites,self.knowledge)(connection,('127.0.0.1',0),None)
             header,body=bytes(connection.output).split(b'\r\n\r\n',1)
             assert str(status).encode() in header
+            if path == '/api/distribution?bird=A&bird=B':
+                bins = json.loads(body)
+                assert [(b['state'], b['month'], b['checklists'], b['first'], b['second'])
+                        for b in bins] == [('US-MI', 5, 3, 2, 2), ('US-MI', 12, 1, 0, 0),
+                                          ('US-NY', 6, 1, 0, 1)]
             if path.startswith('/api/compare') and status==200:
                 assert json.loads(body)['identical']
             if path.startswith('/api/new?bird=A'):

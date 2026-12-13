@@ -39,6 +39,7 @@ function status(message = '', error = false) {
 }
 function resetResults() {
   request++;
+  clearDistribution();
   $('results').replaceChildren();
   $('comparison').hidden = true;
   $('run').disabled = $('compare').disabled = false;
@@ -170,7 +171,163 @@ searchBox.addEventListener('focusout', event => {
 document.addEventListener('click', event => {
   if (!event.target.closest('.search')) closeSearch();
 });
+let distributionVersion = 0;
+let distributionBins = [];
+function clearDistribution() {
+  distributionVersion++;
+  distributionBins = [];
+  $('distribution').hidden = true;
+  $('plot').replaceChildren();
+  $('legend').replaceChildren();
+}
+async function loadDistribution() {
+  const version = ++distributionVersion;
+  const target = selections.similar[0];
+  const partner = $('partner').selectedOptions[0];
+  const params = new URLSearchParams();
+  params.append('bird', target.scientific || target.common);
+  params.append('bird', partner.value);
+  distributionBins = [];
+  $('plot').textContent = 'Loading reporting rates…';
+  $('legend').replaceChildren(element('span', target.common), element('span', partner.text));
+  try {
+    const bins = await api('/api/distribution?' + params);
+    if (version !== distributionVersion) return;
+    distributionBins = bins;
+    const previous = $('region').value;
+    const states = [...new Set(bins.map(bin => bin.state))];
+    $('region').replaceChildren(new Option('All states', ''),
+      ...states.map(state => new Option(state.replace(/^US-/, ''), state)));
+    if (states.includes(previous)) $('region').value = previous;
+    drawDistribution();
+  } catch (error) {
+    if (version === distributionVersion) {
+      $('plot').textContent = error.message === 'Not found'
+        ? 'Restart app.py to enable charts.' : error.message;
+    }
+  }
+}
+function reportingRates(bins, byMonth, state) {
+  const totals = new Map();
+  for (const bin of bins) {
+    if (byMonth && state && bin.state !== state) continue;
+    const key = byMonth ? bin.month : bin.state;
+    const group = totals.get(key) || {count: 0, first: 0, second: 0};
+    group.count += bin.checklists;
+    group.first += bin.first;
+    group.second += bin.second;
+    totals.set(key, group);
+  }
+  const keys = byMonth ? Array.from({length: 12}, (_, i) => i + 1) : [...totals.keys()];
+  return keys.map(key => {
+    const group = totals.get(key);
+    return {
+      label: byMonth ? months[key].slice(0, 3) : key.replace(/^US-/, ''),
+      rates: group ? [group.first / group.count, group.second / group.count] : null
+    };
+  });
+}
+function rateLabel(value) {
+  return value > 0 && value < 0.0005 ? '<0.1%' : (value * 100).toFixed(1) + '%';
+}
+function monthlyChart(rows, names) {
+  const frame = element('div', '', 'chart-scroll');
+  function svgNode(tag, attributes, label) {
+    const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
+    if (label) node.textContent = label;
+    return node;
+  }
+  const svg = svgNode('svg', {viewBox:'0 0 840 278', role:'img', 'aria-label':'Monthly reporting rates'});
+  const peak = Math.max(...rows.flatMap(row => row.rates || [0]));
+  const ceiling = [0.01,0.02,0.04,0.1,0.2,0.4,0.6,0.8,1].find(limit => limit >= peak) || 1;
+  const x = i => 68 + i * 67;
+  const y = rate => 240 - 214 * rate / ceiling;
+  for (let tick = 0; tick <= 4; tick++) {
+    const rate = tick * ceiling / 4;
+    svg.append(svgNode('line', {x1:60, x2:816, y1:y(rate), y2:y(rate), stroke:'#ddd'}));
+    svg.append(svgNode('text', {x:51,y:y(rate)+5,'text-anchor':'end'}, Number((rate*100).toFixed(2))+'%'));
+  }
+  rows.forEach((row, i) => {
+    svg.append(svgNode('text', {x:x(i), y:266,'text-anchor':'middle'}, row.label));
+    if (!row.rates) svg.append(svgNode('text', {x:x(i),y:235,'text-anchor':'middle'}, '—'));
+  });
+  names.forEach((name, series) => {
+    let path = '';
+    let connected = false;
+    const color = series ? '#777' : '#111';
+    const points = [];
+    rows.forEach((row, i) => {
+      if (!row.rates) { connected = false; return; }
+      const cx = x(i), cy = y(row.rates[series]);
+      path += (connected ? 'L' : 'M') + cx + ' ' + cy;
+      connected = true;
+      const point = series
+        ? svgNode('rect', {x:cx-3.5,y:cy-3.5,width:7,height:7,fill:'white',stroke:color,'stroke-width':2})
+        : svgNode('circle', {cx,cy,r:4.5,fill:color});
+      point.append(svgNode('title', {}, name + ' · ' + row.label + ' · ' + rateLabel(row.rates[series])));
+      points.push(point);
+    });
+    svg.append(svgNode('path', {d:path,fill:'none',stroke:color,'stroke-width':2.5,
+      'stroke-dasharray':series ? '8 5' : 'none'}), ...points);
+  });
+  frame.append(svg);
+  return frame;
+}
+function ratesTable(rows, names, byMonth) {
+  const table = element('table', '', 'rates');
+  const header = table.createTHead().insertRow();
+  for (const label of [byMonth ? 'Month' : 'State', ...names]) header.append(element('th', label));
+  const body = table.createTBody();
+  const peak = Math.max(0.001, ...rows.flatMap(row => row.rates || [0]));
+  for (const row of rows) {
+    const tr = body.insertRow();
+    tr.append(element('th', row.label));
+    names.forEach((_, index) => {
+      const cell = tr.insertCell();
+      if (!row.rates) { cell.textContent = '—'; return; }
+      const bar = element('span', '', 'rate-bar');
+      bar.style.width = (100 * row.rates[index] / peak) + '%';
+      if (row.rates[index] > 0) cell.append(bar);
+      cell.append(element('span', rateLabel(row.rates[index])));
+    });
+  }
+  return table;
+}
+function drawDistribution() {
+  const byMonth = $('view').value === 'month';
+  $('region-label').hidden = !byMonth;
+  if (!distributionBins.length) return;
+  const names = [selections.similar[0].common, $('partner').selectedOptions[0].text];
+  const rows = reportingRates(distributionBins, byMonth, $('region').value);
+  const plot = $('plot');
+  plot.replaceChildren();
+  const table = ratesTable(rows, names, byMonth);
+  if (byMonth) {
+    plot.append(monthlyChart(rows, names));
+    if (rows.some(row => !row.rates)) plot.append(element('small', '— No checklist data'));
+    const details = element('details', '');
+    details.append(element('summary', 'Monthly rates'), table);
+    plot.append(details);
+  } else {
+    const scroll = element('div', '', 'state-scroll');
+    scroll.append(table);
+    plot.append(scroll);
+  }
+}
+$('partner').onchange = loadDistribution;
+$('view').onchange = $('region').onchange = drawDistribution;
+
 function renderRows(rows) {
+  clearDistribution();
+  if (mode === 'similar' && rows.length) {
+    const choices = rows.map(row => new Option(row.common, row.scientific));
+    $('partner').replaceChildren(...choices);
+    $('view').value = 'month';
+    $('region').replaceChildren();
+    $('distribution').hidden = false;
+    loadDistribution();
+  }
   $('results').replaceChildren();
   rows.forEach((row, index) => {
     const card = element('article', '', 'card');

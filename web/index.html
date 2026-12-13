@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>BirdSpotter</title>
-  <link rel="stylesheet" href="/style.css?v=4">
+  <link rel="stylesheet" href="/style.css?v=5">
 </head>
 <body>
 <main>
@@ -45,8 +45,17 @@
   </section>
   <p id="message" role="status"></p>
   <div id="comparison" hidden></div>
+  <section id="distribution" hidden aria-label="Reporting rates">
+    <div class="fields">
+      <label>Compare with<select id="partner"></select></label>
+      <label>View<select id="view"><option value="month">By month</option><option value="state">By state</option></select></label>
+      <label id="region-label">State<select id="region"></select></label>
+    </div>
+    <div id="legend"></div>
+    <div id="plot" aria-live="polite"></div>
+  </section>
   <div id="results"></div>
 </main>
-<script src="/ui.js?v=4"></script>
+<script src="/ui.js?v=5"></script>
 </body>
 </html>
