@@ -29,6 +29,8 @@ The hotspot index stores effort and unique species detections by hotspot and mon
 
 A checklist group is represented only if at least one eligible observation remains in the filtered source. Empty and entirely filtered-out checklists are outside the denominator. Filtering uses the raw approval, country, category and locality-type columns before reduction. The builders can validate date, state, and complete-checklist fields from the reduced file. The October release is needed to reproduce the published national counts and timings exactly.
 
+**Regional eBird input.** `build_regional.sh` accepts an authorized regional EBD ZIP with the same column layout and applies the same filter and builders to the dates and region available in the archive. Counts, co-occurrence and distributions are scoped to that archive.
+
 **Optional review data.** The real-data review archive, when separately available, contains selected bird species and hotspot records from the full build in aggregate form. Its graph and distribution profiles retain national aggregates for the selected species, and hotspot rankings are limited to the packaged sites. It contains only the full historical split and omits checklist-level data and held-out cases. Select the nationwide databases for complete coverage and temporal evaluation. An optional synthetic fixture is generated entirely by `demo.py` for offline development and is identified as synthetic in its metadata.
 
 [eBird data access](https://ebird.org/data/download) · [eBird data access terms](https://www.birds.cornell.edu/home/ebird-data-access-terms-of-use/)

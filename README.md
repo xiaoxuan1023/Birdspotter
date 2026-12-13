@@ -16,7 +16,7 @@ All three are available in Streamlit, the CLI, and the original local web app. T
 
 ## Quick start and dataset setup
 
-Run these commands from the repository root with Python 3.11 or newer. The [real dataset setup](#rebuild-from-authorized-source-data) produces the nationwide eBird pair. For a quick smoke test, generate explicitly labeled fictional checklists and hotspots using `demo.py`.
+Run these commands from the repository root with Python 3.11 or newer. For real data, start with the [regional eBird build](#quick-reproduction-with-a-regional-ebird-zip) or build the [nationwide pair](#rebuild-from-authorized-source-data). For a quick software smoke test, generate explicitly labeled fictional checklists and hotspots using `demo.py`.
 
 ```sh
 python3 -m venv .venv
@@ -36,6 +36,28 @@ streamlit run streamlit_app.py --server.address 127.0.0.1 -- --sites /path/to/ho
 ```
 
 The original local web app and the CLI use only Python's standard library. To open the original app with the synthetic fixture, run `python3 app.py --db data/demo.sqlite --knowledge-db data/demo_knowledge.sqlite`.
+
+### Quick reproduction with a regional eBird ZIP
+
+All three queries work on a real regional extract. At the [eBird data portal](https://ebird.org/data/download), request Basic Dataset access. Once approved, request a Michigan ZIP covering at least May 2025. The tested example was the October 2026 release for Michigan (`US-MI`), October 2024 through October 2026, about 487 MiB compressed. The pipeline retains eligible 2023–2025 observations within the ZIP’s actual date range. You can use the downloaded ZIP directly or pass your authorized URL to `bash fetch_ebd.sh data/ebd_michigan.zip`.
+
+Install the Python dependencies using the quick start above. The build also needs Bash, `unzip`, `awk`, `gzip`, a C++17 compiler, SQLite and zlib development libraries, and 20 GiB of free working space for the native builders. See the [compiler setup](#rebuild-from-authorized-source-data) below. Run these commands from an otherwise empty clone, using an unused database output directory:
+
+```sh
+bash build_regional.sh /path/to/ebd_michigan.zip data/regional
+pytest -q
+streamlit run streamlit_app.py --server.address 127.0.0.1 -- --sites data/regional/hotspots.sqlite --knowledge data/regional/knowledge.sqlite
+```
+
+Open `http://127.0.0.1:8501`. Try **Bald Eagle**, `US-MI`, **May** for hotspots, **American Robin** and **Northern Cardinal** for discovery, and **Bald Eagle** for distribution neighbors. For a terminal-only check of the same real-data pair:
+
+```sh
+python3 birdspotter.py recommend "Bald Eagle" --db data/regional/hotspots.sqlite --state MI --month 5 --top 3
+python3 recommendations.py new --db data/regional/knowledge.sqlite --seen "American Robin" "Northern Cardinal" --top 3
+python3 recommendations.py similar "Bald Eagle" --db data/regional/knowledge.sqlite --top 3
+```
+
+This build measures results from the region and dates selected at eBird. Use the nationwide build to reproduce the published nationwide figures and benchmarks.
 
 ### Nationwide version
 

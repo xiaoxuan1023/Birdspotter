@@ -40,7 +40,7 @@ def database_paths():
     raise ValueError('Prepare the eBird databases or run python3 demo.py. Follow the README quick start.')
 
 
-def dataset_label(site_meta, knowledge_meta):
+def dataset_label(site_meta, knowledge_meta, states):
     """Check the pair and identify the scope shown to the user."""
     match_keys = ('species', 'unique_complete_checklists', 'rows_read')
     if any(site_meta['stats'].get(k) != knowledge_meta['stats'].get(k) for k in match_keys):
@@ -54,7 +54,8 @@ def dataset_label(site_meta, knowledge_meta):
         return 'Real eBird review data · 23 selected hotspots and 14 species · 2023–2025'
     if site_meta.get('sample'):
         return 'Sample eBird data · 2023–2025'
-    return 'eBird Basic Dataset · U.S. public hotspots · 2023–2025'
+    region = states[0] if len(states) == 1 else 'U.S.'
+    return f'eBird Basic Dataset · {region} public hotspots · 2023–2025 study window'
 
 
 def show_hotspots(rows, real_data):
@@ -108,9 +109,9 @@ def main():
         sites, knowledge = database_paths()
         site_meta = metadata(sites)
         model = get_knowledge(knowledge)
-        label = dataset_label(site_meta, model.metadata)
         with closing(connect_read(sites)) as db:
             states = [row[0] for row in db.execute('SELECT DISTINCT state FROM hotspots ORDER BY state')]
+        label = dataset_label(site_meta, model.metadata, states)
     except (OSError, ValueError, sqlite3.Error) as exc:
         st.error(f'Unable to load BirdSpotter data. {exc}')
         return
